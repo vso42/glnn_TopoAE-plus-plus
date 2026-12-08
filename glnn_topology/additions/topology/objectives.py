@@ -6,6 +6,8 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from .h0_loss import h0_families
+from .h1_loss import h1_families
 from .native import DEFAULT_RIPS_LIBRARY, backend
 
 
@@ -43,13 +45,7 @@ def prepare_target(hops_batch, *, rips_library=None):
 
 
 def topology_loss(z_batch, target, arm):
-    """Return differentiable squared distortion for one minibatch.
-
-    H0 sums the input MST and code MST family means. The asymmetric cascade
-    keeps those terms and adds the input births, deaths, and strict pivots and
-    the code births and deaths. Empty families have zero contribution. The
-    all-pairs control averages the residual over all unordered node pairs.
-    """
+    """Sum the mean squared distance error for each selected edge family."""
     if arm not in ARMS:
         raise ValueError(f"Unrecognized topology objective {arm!r}")
     size = len(target["hops"])
@@ -62,10 +58,12 @@ def topology_loss(z_batch, target, arm):
         selector = backend(size, Path(target["rips_library"] or DEFAULT_RIPS_LIBRARY).resolve())
         selected = selector.select(code.detach().cpu().numpy(), strict=False)
         source = target["input_families"]
+        source_mst, code_mst = h0_families(source, selected)
         if arm == "h0":
-            families = (source[0].numpy(), selected[0])
+            families = (source_mst, code_mst)
         else:
-            families = (*[edges.numpy() for edges in source], *selected[:3])
+            source_cycles, code_cycles = h1_families(source, selected)
+            families = (source_mst, *source_cycles, code_mst, *code_cycles)
 
     families = [edges for edges in families if len(edges)]
     pairs = np.concatenate(families)
