@@ -1,0 +1,12 @@
+/data/
+/runs/
+/.venv/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+*.so
+*.pt
+*.pth
+*.ckpt
+*.npz

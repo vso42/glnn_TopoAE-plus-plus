@@ -1,0 +1,505 @@
+{
+  "protocol": {
+    "dataset": "citeseer",
+    "upstream_revision": "80d0f8ea66ad49b27336f9c02691ca16a6dc1dd2",
+    "data_sha256": "280278b21b434c047922e8389518861416fb3ad39389c27865ff0e6bbb0aaab7",
+    "nodes": 2110,
+    "feature_width": 3703,
+    "classes": 6,
+    "graph_arcs_with_self_loops": 9446,
+    "split_counts": [
+      120,
+      180,
+      1810
+    ],
+    "teacher": {
+      "norm_type": "none",
+      "num_layers": 2,
+      "hidden_dim": 128,
+      "fan_out": "5,5",
+      "learning_rate": 0.01,
+      "dropout_ratio": 0,
+      "weight_decay": 0.0005,
+      "model_name": "SAGE"
+    },
+    "student": {
+      "norm_type": "none",
+      "num_layers": 2,
+      "hidden_dim": 128,
+      "learning_rate": 0.01,
+      "weight_decay": 0.001,
+      "dropout_ratio": 0.1,
+      "model_name": "MLP"
+    },
+    "max_epochs": 200,
+    "patience": 50,
+    "batch_size": 512,
+    "topology_batch_size": 128,
+    "hard_weight": 0.0,
+    "lambda_grid": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "native_sha256": "d120e17f773485a8c4ae57d1fea2a4731cf5c8687066d5e8f4d614f22802fecf",
+    "sources": {
+      "run.py": "cd1530f3e5e11cbc1729fb6685076f788581de143e74ada5b6b3ec8b20735800",
+      "training.py": "4111ada5e3c32d0e3741d67410d084c3b36a3a230ab9e12bf73fbb87b92f798c",
+      "graph_data.py": "3ab318f5e124e45167c0c3b90222beedd4535c2935db7c95b3e9f177f802a871",
+      "topology_batches.py": "260b8899e5888951381e5ed8eeb370ec38159e0919fd2ea885e6936aa7ebf1e0",
+      "models.py": "33192684e8a70eb668cee3ef8112a37e92fec1c38ee6e7b7c2a397f4251a425b",
+      "train.conf.yaml": "457c9781f0773ea0538b08df4150c478f714dbaa5fea1c718ee519225d644645",
+      "objectives.py": "e13fb533b6a4a7146a690eeb60bff3aaae6d3ba695147417a3ffedee48286d79"
+    },
+    "runtime": {
+      "torch": "2.8.0+cu129",
+      "dgl": "1.1.3",
+      "numpy": "1.26.4",
+      "student_device": "cuda:0",
+      "teacher_device": "cpu",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb"
+    }
+  },
+  "coefficients": {
+    "0": {
+      "plain": 0.0,
+      "h0": 0.01,
+      "cascade": 0.01,
+      "all_pairs": 0.01
+    },
+    "1": {
+      "plain": 0.0,
+      "h0": 0.01,
+      "cascade": 0.1,
+      "all_pairs": 0.01
+    },
+    "2": {
+      "plain": 0.0,
+      "h0": 0.01,
+      "cascade": 0.01,
+      "all_pairs": 1.0
+    },
+    "3": {
+      "plain": 0.0,
+      "h0": 0.1,
+      "cascade": 0.01,
+      "all_pairs": 0.01
+    },
+    "4": {
+      "plain": 0.0,
+      "h0": 0.01,
+      "cascade": 0.01,
+      "all_pairs": 0.01
+    },
+    "5": {
+      "plain": 0.0,
+      "h0": 0.01,
+      "cascade": 0.01,
+      "all_pairs": 0.01
+    },
+    "6": {
+      "plain": 0.0,
+      "h0": 0.1,
+      "cascade": 0.1,
+      "all_pairs": 0.1
+    },
+    "7": {
+      "plain": 0.0,
+      "h0": 0.01,
+      "cascade": 1.0,
+      "all_pairs": 0.1
+    },
+    "8": {
+      "plain": 0.0,
+      "h0": 0.01,
+      "cascade": 0.1,
+      "all_pairs": 0.01
+    },
+    "9": {
+      "plain": 0.0,
+      "h0": 0.01,
+      "cascade": 0.01,
+      "all_pairs": 0.01
+    }
+  },
+  "trials": {
+    "0": {
+      "teacher": {
+        "test_accuracy": 0.6944751143455505
+      },
+      "plain": {
+        "test_accuracy": 0.7165746092796326,
+        "coefficient": 0.0,
+        "val_accuracy": 0.7166666984558105,
+        "best_epoch": 2,
+        "parameters": 474886
+      },
+      "h0": {
+        "test_accuracy": 0.7165746092796326,
+        "coefficient": 0.01,
+        "val_accuracy": 0.7222222685813904,
+        "best_epoch": 2,
+        "parameters": 474886
+      },
+      "cascade": {
+        "test_accuracy": 0.6911602020263672,
+        "coefficient": 0.01,
+        "val_accuracy": 0.7166666984558105,
+        "best_epoch": 19,
+        "parameters": 474886
+      },
+      "all_pairs": {
+        "test_accuracy": 0.7171270847320557,
+        "coefficient": 0.01,
+        "val_accuracy": 0.7222222685813904,
+        "best_epoch": 2,
+        "parameters": 474886
+      }
+    },
+    "1": {
+      "teacher": {
+        "test_accuracy": 0.7287293076515198
+      },
+      "plain": {
+        "test_accuracy": 0.7281767725944519,
+        "coefficient": 0.0,
+        "val_accuracy": 0.699999988079071,
+        "best_epoch": 70,
+        "parameters": 474886
+      },
+      "h0": {
+        "test_accuracy": 0.7232044339179993,
+        "coefficient": 0.01,
+        "val_accuracy": 0.7055555582046509,
+        "best_epoch": 11,
+        "parameters": 474886
+      },
+      "cascade": {
+        "test_accuracy": 0.7198895215988159,
+        "coefficient": 0.1,
+        "val_accuracy": 0.7111111283302307,
+        "best_epoch": 21,
+        "parameters": 474886
+      },
+      "all_pairs": {
+        "test_accuracy": 0.720441997051239,
+        "coefficient": 0.01,
+        "val_accuracy": 0.7055555582046509,
+        "best_epoch": 11,
+        "parameters": 474886
+      }
+    },
+    "2": {
+      "teacher": {
+        "test_accuracy": 0.7149171233177185
+      },
+      "plain": {
+        "test_accuracy": 0.7171270847320557,
+        "coefficient": 0.0,
+        "val_accuracy": 0.694444477558136,
+        "best_epoch": 3,
+        "parameters": 474886
+      },
+      "h0": {
+        "test_accuracy": 0.7176795601844788,
+        "coefficient": 0.01,
+        "val_accuracy": 0.694444477558136,
+        "best_epoch": 3,
+        "parameters": 474886
+      },
+      "cascade": {
+        "test_accuracy": 0.7171270847320557,
+        "coefficient": 0.01,
+        "val_accuracy": 0.7055555582046509,
+        "best_epoch": 3,
+        "parameters": 474886
+      },
+      "all_pairs": {
+        "test_accuracy": 0.7220994234085083,
+        "coefficient": 1.0,
+        "val_accuracy": 0.699999988079071,
+        "best_epoch": 3,
+        "parameters": 474886
+      }
+    },
+    "3": {
+      "teacher": {
+        "test_accuracy": 0.7171270847320557
+      },
+      "plain": {
+        "test_accuracy": 0.7138121724128723,
+        "coefficient": 0.0,
+        "val_accuracy": 0.7111111283302307,
+        "best_epoch": 93,
+        "parameters": 474886
+      },
+      "h0": {
+        "test_accuracy": 0.7143646478652954,
+        "coefficient": 0.1,
+        "val_accuracy": 0.7166666984558105,
+        "best_epoch": 107,
+        "parameters": 474886
+      },
+      "cascade": {
+        "test_accuracy": 0.7226519584655762,
+        "coefficient": 0.01,
+        "val_accuracy": 0.7111111283302307,
+        "best_epoch": 29,
+        "parameters": 474886
+      },
+      "all_pairs": {
+        "test_accuracy": 0.7182320356369019,
+        "coefficient": 0.01,
+        "val_accuracy": 0.7111111283302307,
+        "best_epoch": 25,
+        "parameters": 474886
+      }
+    },
+    "4": {
+      "teacher": {
+        "test_accuracy": 0.7049723863601685
+      },
+      "plain": {
+        "test_accuracy": 0.7049723863601685,
+        "coefficient": 0.0,
+        "val_accuracy": 0.7277777791023254,
+        "best_epoch": 2,
+        "parameters": 474886
+      },
+      "h0": {
+        "test_accuracy": 0.7055248618125916,
+        "coefficient": 0.01,
+        "val_accuracy": 0.7277777791023254,
+        "best_epoch": 2,
+        "parameters": 474886
+      },
+      "cascade": {
+        "test_accuracy": 0.7060773372650146,
+        "coefficient": 0.01,
+        "val_accuracy": 0.7277777791023254,
+        "best_epoch": 2,
+        "parameters": 474886
+      },
+      "all_pairs": {
+        "test_accuracy": 0.7049723863601685,
+        "coefficient": 0.01,
+        "val_accuracy": 0.7277777791023254,
+        "best_epoch": 2,
+        "parameters": 474886
+      }
+    },
+    "5": {
+      "teacher": {
+        "test_accuracy": 0.6723756790161133
+      },
+      "plain": {
+        "test_accuracy": 0.6779005527496338,
+        "coefficient": 0.0,
+        "val_accuracy": 0.6666666865348816,
+        "best_epoch": 97,
+        "parameters": 474886
+      },
+      "h0": {
+        "test_accuracy": 0.6690607666969299,
+        "coefficient": 0.01,
+        "val_accuracy": 0.6611111164093018,
+        "best_epoch": 172,
+        "parameters": 474886
+      },
+      "cascade": {
+        "test_accuracy": 0.6668508052825928,
+        "coefficient": 0.01,
+        "val_accuracy": 0.6666666865348816,
+        "best_epoch": 76,
+        "parameters": 474886
+      },
+      "all_pairs": {
+        "test_accuracy": 0.6729281544685364,
+        "coefficient": 0.01,
+        "val_accuracy": 0.6611111164093018,
+        "best_epoch": 22,
+        "parameters": 474886
+      }
+    },
+    "6": {
+      "teacher": {
+        "test_accuracy": 0.6961326003074646
+      },
+      "plain": {
+        "test_accuracy": 0.7071823477745056,
+        "coefficient": 0.0,
+        "val_accuracy": 0.7222222685813904,
+        "best_epoch": 87,
+        "parameters": 474886
+      },
+      "h0": {
+        "test_accuracy": 0.6966850757598877,
+        "coefficient": 0.1,
+        "val_accuracy": 0.7111111283302307,
+        "best_epoch": 11,
+        "parameters": 474886
+      },
+      "cascade": {
+        "test_accuracy": 0.690055251121521,
+        "coefficient": 0.1,
+        "val_accuracy": 0.7166666984558105,
+        "best_epoch": 47,
+        "parameters": 474886
+      },
+      "all_pairs": {
+        "test_accuracy": 0.6966850757598877,
+        "coefficient": 0.1,
+        "val_accuracy": 0.7166666984558105,
+        "best_epoch": 140,
+        "parameters": 474886
+      }
+    },
+    "7": {
+      "teacher": {
+        "test_accuracy": 0.7066298127174377
+      },
+      "plain": {
+        "test_accuracy": 0.7171270847320557,
+        "coefficient": 0.0,
+        "val_accuracy": 0.75,
+        "best_epoch": 2,
+        "parameters": 474886
+      },
+      "h0": {
+        "test_accuracy": 0.7171270847320557,
+        "coefficient": 0.01,
+        "val_accuracy": 0.75,
+        "best_epoch": 2,
+        "parameters": 474886
+      },
+      "cascade": {
+        "test_accuracy": 0.7060773372650146,
+        "coefficient": 1.0,
+        "val_accuracy": 0.7555555701255798,
+        "best_epoch": 2,
+        "parameters": 474886
+      },
+      "all_pairs": {
+        "test_accuracy": 0.7099447250366211,
+        "coefficient": 0.1,
+        "val_accuracy": 0.7555555701255798,
+        "best_epoch": 46,
+        "parameters": 474886
+      }
+    },
+    "8": {
+      "teacher": {
+        "test_accuracy": 0.6690607666969299
+      },
+      "plain": {
+        "test_accuracy": 0.6762430667877197,
+        "coefficient": 0.0,
+        "val_accuracy": 0.6777777671813965,
+        "best_epoch": 48,
+        "parameters": 474886
+      },
+      "h0": {
+        "test_accuracy": 0.6767956018447876,
+        "coefficient": 0.01,
+        "val_accuracy": 0.6777777671813965,
+        "best_epoch": 2,
+        "parameters": 474886
+      },
+      "cascade": {
+        "test_accuracy": 0.6756905913352966,
+        "coefficient": 0.1,
+        "val_accuracy": 0.6833333373069763,
+        "best_epoch": 48,
+        "parameters": 474886
+      },
+      "all_pairs": {
+        "test_accuracy": 0.6751381158828735,
+        "coefficient": 0.01,
+        "val_accuracy": 0.6833333373069763,
+        "best_epoch": 35,
+        "parameters": 474886
+      }
+    },
+    "9": {
+      "teacher": {
+        "test_accuracy": 0.7160220742225647
+      },
+      "plain": {
+        "test_accuracy": 0.7160220742225647,
+        "coefficient": 0.0,
+        "val_accuracy": 0.7222222685813904,
+        "best_epoch": 2,
+        "parameters": 474886
+      },
+      "h0": {
+        "test_accuracy": 0.7160220742225647,
+        "coefficient": 0.01,
+        "val_accuracy": 0.7222222685813904,
+        "best_epoch": 2,
+        "parameters": 474886
+      },
+      "cascade": {
+        "test_accuracy": 0.7149171233177185,
+        "coefficient": 0.01,
+        "val_accuracy": 0.7222222685813904,
+        "best_epoch": 2,
+        "parameters": 474886
+      },
+      "all_pairs": {
+        "test_accuracy": 0.7160220742225647,
+        "coefficient": 0.01,
+        "val_accuracy": 0.7222222685813904,
+        "best_epoch": 2,
+        "parameters": 474886
+      }
+    }
+  },
+  "summary": {
+    "teacher": {
+      "mean_accuracy": 0.7020441949367523,
+      "seed_sd": 0.018413716904774818,
+      "paired_change_vs_plain": -0.005469620227813721,
+      "paired_se": 0.0024032325297912408
+    },
+    "plain": {
+      "mean_accuracy": 0.707513815164566,
+      "seed_sd": 0.016331929541321268,
+      "paired_change_vs_plain": 0.0,
+      "paired_se": 0.0
+    },
+    "h0": {
+      "mean_accuracy": 0.7053038716316223,
+      "seed_sd": 0.017714400372849957,
+      "paired_change_vs_plain": -0.0022099435329437254,
+      "paired_se": 0.001355815323779944
+    },
+    "cascade": {
+      "mean_accuracy": 0.7010497212409973,
+      "seed_sd": 0.018314658935915887,
+      "paired_change_vs_plain": -0.006464093923568726,
+      "paired_se": 0.0031887748955273655
+    },
+    "all_pairs": {
+      "mean_accuracy": 0.7053591072559356,
+      "seed_sd": 0.017283285211793897,
+      "paired_change_vs_plain": -0.002154707908630371,
+      "paired_se": 0.0016522319404645466
+    }
+  },
+  "cascade_vs_all_pairs": {
+    "paired_change": -0.0043093860149383545,
+    "paired_se": 0.002649378367787347
+  }
+}

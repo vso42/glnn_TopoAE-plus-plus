@@ -1,0 +1,579 @@
+{
+  "protocol": {
+    "dataset": "citeseer",
+    "upstream_revision": "80d0f8ea66ad49b27336f9c02691ca16a6dc1dd2",
+    "data_sha256": "280278b21b434c047922e8389518861416fb3ad39389c27865ff0e6bbb0aaab7",
+    "nodes": 2110,
+    "feature_width": 3703,
+    "classes": 6,
+    "graph_arcs_with_self_loops": 9446,
+    "split_counts": [
+      120,
+      180,
+      1810
+    ],
+    "teacher": {
+      "norm_type": "none",
+      "num_layers": 2,
+      "hidden_dim": 128,
+      "fan_out": "5,5",
+      "learning_rate": 0.01,
+      "dropout_ratio": 0,
+      "weight_decay": 0.0005,
+      "model_name": "SAGE"
+    },
+    "student": {
+      "norm_type": "none",
+      "num_layers": 2,
+      "hidden_dim": 128,
+      "learning_rate": 0.01,
+      "weight_decay": 0.001,
+      "dropout_ratio": 0.1,
+      "model_name": "MLP"
+    },
+    "max_epochs": 200,
+    "patience": 50,
+    "batch_size": 512,
+    "topology_batch_size": 128,
+    "hard_weight": 0.0,
+    "lambda_grid": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "native_sha256": "d120e17f773485a8c4ae57d1fea2a4731cf5c8687066d5e8f4d614f22802fecf",
+    "sources": {
+      "run.py": "cd1530f3e5e11cbc1729fb6685076f788581de143e74ada5b6b3ec8b20735800",
+      "training.py": "4111ada5e3c32d0e3741d67410d084c3b36a3a230ab9e12bf73fbb87b92f798c",
+      "graph_data.py": "3ab318f5e124e45167c0c3b90222beedd4535c2935db7c95b3e9f177f802a871",
+      "topology_batches.py": "260b8899e5888951381e5ed8eeb370ec38159e0919fd2ea885e6936aa7ebf1e0",
+      "models.py": "33192684e8a70eb668cee3ef8112a37e92fec1c38ee6e7b7c2a397f4251a425b",
+      "train.conf.yaml": "457c9781f0773ea0538b08df4150c478f714dbaa5fea1c718ee519225d644645",
+      "objectives.py": "e13fb533b6a4a7146a690eeb60bff3aaae6d3ba695147417a3ffedee48286d79"
+    },
+    "runtime": {
+      "torch": "2.8.0+cu129",
+      "dgl": "1.1.3",
+      "numpy": "1.26.4",
+      "student_device": "cuda:0",
+      "teacher_device": "cpu",
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition MIG 1g.24gb"
+    }
+  },
+  "selected": {
+    "0": {
+      "plain": 0.0,
+      "h0": 0.01,
+      "cascade": 0.01,
+      "all_pairs": 0.01
+    },
+    "1": {
+      "plain": 0.0,
+      "h0": 0.01,
+      "cascade": 0.1,
+      "all_pairs": 0.01
+    },
+    "2": {
+      "plain": 0.0,
+      "h0": 0.01,
+      "cascade": 0.01,
+      "all_pairs": 1.0
+    },
+    "3": {
+      "plain": 0.0,
+      "h0": 0.1,
+      "cascade": 0.01,
+      "all_pairs": 0.01
+    },
+    "4": {
+      "plain": 0.0,
+      "h0": 0.01,
+      "cascade": 0.01,
+      "all_pairs": 0.01
+    },
+    "5": {
+      "plain": 0.0,
+      "h0": 0.01,
+      "cascade": 0.01,
+      "all_pairs": 0.01
+    },
+    "6": {
+      "plain": 0.0,
+      "h0": 0.1,
+      "cascade": 0.1,
+      "all_pairs": 0.1
+    },
+    "7": {
+      "plain": 0.0,
+      "h0": 0.01,
+      "cascade": 1.0,
+      "all_pairs": 0.1
+    },
+    "8": {
+      "plain": 0.0,
+      "h0": 0.01,
+      "cascade": 0.1,
+      "all_pairs": 0.01
+    },
+    "9": {
+      "plain": 0.0,
+      "h0": 0.01,
+      "cascade": 0.01,
+      "all_pairs": 0.01
+    }
+  },
+  "candidates": {
+    "0": {
+      "h0": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.7222222685813904
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.7222222685813904
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.7111111283302307
+        }
+      ],
+      "cascade": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.7166666984558105
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.7166666984558105
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.7055555582046509
+        }
+      ],
+      "all_pairs": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.7222222685813904
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.7166666984558105
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.7222222685813904
+        }
+      ]
+    },
+    "1": {
+      "h0": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.7055555582046509
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.699999988079071
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.694444477558136
+        }
+      ],
+      "cascade": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.7055555582046509
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.7111111283302307
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.699999988079071
+        }
+      ],
+      "all_pairs": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.7055555582046509
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.699999988079071
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.699999988079071
+        }
+      ]
+    },
+    "2": {
+      "h0": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.694444477558136
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.694444477558136
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.6888889074325562
+        }
+      ],
+      "cascade": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.7055555582046509
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.694444477558136
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.699999988079071
+        }
+      ],
+      "all_pairs": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.694444477558136
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.694444477558136
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.699999988079071
+        }
+      ]
+    },
+    "3": {
+      "h0": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.7055555582046509
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.7166666984558105
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.7166666984558105
+        }
+      ],
+      "cascade": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.7111111283302307
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.7055555582046509
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.7111111283302307
+        }
+      ],
+      "all_pairs": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.7111111283302307
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.7111111283302307
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.7111111283302307
+        }
+      ]
+    },
+    "4": {
+      "h0": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.7277777791023254
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.7277777791023254
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.7222222685813904
+        }
+      ],
+      "cascade": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.7277777791023254
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.7222222685813904
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.7222222685813904
+        }
+      ],
+      "all_pairs": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.7277777791023254
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.7222222685813904
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.7277777791023254
+        }
+      ]
+    },
+    "5": {
+      "h0": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.6611111164093018
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.6611111164093018
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.6611111164093018
+        }
+      ],
+      "cascade": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.6666666865348816
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.6611111164093018
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.6611111164093018
+        }
+      ],
+      "all_pairs": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.6611111164093018
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.6611111164093018
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.6611111164093018
+        }
+      ]
+    },
+    "6": {
+      "h0": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.7055555582046509
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.7111111283302307
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.7055555582046509
+        }
+      ],
+      "cascade": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.699999988079071
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.7166666984558105
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.7055555582046509
+        }
+      ],
+      "all_pairs": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.7111111283302307
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.7166666984558105
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.7166666984558105
+        }
+      ]
+    },
+    "7": {
+      "h0": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.75
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.75
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.7444444894790649
+        }
+      ],
+      "cascade": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.75
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.7444444894790649
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.7555555701255798
+        }
+      ],
+      "all_pairs": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.75
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.7555555701255798
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.75
+        }
+      ]
+    },
+    "8": {
+      "h0": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.6777777671813965
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.6777777671813965
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.6777777671813965
+        }
+      ],
+      "cascade": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.6777777671813965
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.6833333373069763
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.6833333373069763
+        }
+      ],
+      "all_pairs": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.6833333373069763
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.6777777671813965
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.6777777671813965
+        }
+      ]
+    },
+    "9": {
+      "h0": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.7222222685813904
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.7222222685813904
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.7055555582046509
+        }
+      ],
+      "cascade": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.7222222685813904
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.7166666984558105
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.7055555582046509
+        }
+      ],
+      "all_pairs": [
+        {
+          "lambda": 0.01,
+          "val_accuracy": 0.7222222685813904
+        },
+        {
+          "lambda": 0.1,
+          "val_accuracy": 0.7222222685813904
+        },
+        {
+          "lambda": 1.0,
+          "val_accuracy": 0.7166666984558105
+        }
+      ]
+    }
+  }
+}
