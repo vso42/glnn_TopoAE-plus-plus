@@ -5,7 +5,7 @@ This experiment adds a topology penalty to the GLNN student's distillation loss.
 ## Code
 
 - [Original GLNN](glnn_topology/original_glnn/) contains the released model, training, and data files used for the comparison. The source revision is [`80d0f8e`](https://github.com/snap-research/graphless-neural-networks/tree/80d0f8ea66ad49b27336f9c02691ca16a6dc1dd2).
-- [Additions](glnn_topology/additions/) contains the [student update](glnn_topology/additions/training.py), [hop-distance batches](glnn_topology/additions/topology_batches.py), and separate [H₀](glnn_topology/additions/topology/h0_loss.py) and [H₁](glnn_topology/additions/topology/h1_loss.py) loss definitions.
+- [Additions](glnn_topology/additions/) contains the [student update](glnn_topology/additions/training.py), [hop-distance batches](glnn_topology/additions/topology_batches.py), and [losses](glnn_topology/additions/topology/objectives.py).
 
 Each soft-label update minimizes
 
@@ -22,7 +22,7 @@ L = \operatorname{KL}(p_{\mathrm{teacher}}\Vert p_{\mathrm{student}}) + \lambda 
 | TopoAE++ | The two MSTs, input births, deaths and strict cascade edges, and embedding births and deaths |
 | All pairs | Every unordered pair in the same node batch |
 
-The [shared distance-error calculation](glnn_topology/additions/topology/objectives.py) gives each edge family its mean squared error. TopoAE++ applies it to the H₀ and H₁ families together. The all-pairs arm uses it to test whether choosing pairs by topology helps.
+Each edge family contributes its mean squared distance error. The all-pairs arm uses the same normalized distance error and tests whether choosing pairs by topology helps.
 
 ## Run
 
