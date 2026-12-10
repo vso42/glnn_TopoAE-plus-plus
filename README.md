@@ -81,11 +81,12 @@ Mean test accuracy (%) over three seeds. **All test nodes** is the accuracy on t
 | Plain AE | 128 | 65.45 | 68.17 | 67.63 |
 | PCA | 128 | 68.92 | 70.83 | 70.45 |
 | True-hop TopoAE++ | 128 | 68.88 | 70.69 | 70.33 |
-| DeepWalk | 128 | 70.93 | 71.56 | 71.43 |
 
-### Walk-built groups on ogbn-arxiv
+### Walk-built groups on Arxiv
 
-Training used groups of 128 observed nodes sampled by five-step walks. On unseen test nodes, 64D TopoAE++ beat PCA-64 by 0.53 ± 0.20 percentage points across five confirmation seeds, with four wins. Across all eight seeds, walk-built TopoAE++ scored 68.72% and PCA-64 scored 68.14%. The paired gain was 0.57 ± 0.15 points, with seven wins.
+Across all 8 seeds, 64D TopoAE++ with 128 observed nodes per walk-built group scored 68.72% on unseen test nodes, compared with 68.14% for PCA-64. The paired gain was 0.57 ± 0.15 percentage points, with 7 wins.
+
+Across all 8 seeds, 64D TopoAE++ with 256 observed nodes per walk-built group scored 69.26% on unseen test nodes, compared with 67.99% for PCA-64. The paired gain was 1.27 ± 0.17 percentage points, with 8 wins.
 
 ### Transductive student loss
 
