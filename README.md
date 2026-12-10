@@ -1,71 +1,108 @@
-# GLNN with a topology loss
+# glnn_TopoAE++
 
-This experiment adds a topology penalty to the GLNN student's distillation loss. The GraphSAGE teacher and the two-layer MLP student use the released models. The student takes the original node features at training and inference.
+The project tests adding graph position codes to the GLNN student's input and adding a topology penalty to the student's training loss. The original GLNN code is in `glnn_topology/original_glnn`. [GLNN source](https://github.com/snap-research/graphless-neural-networks/tree/80d0f8ea66ad49b27336f9c02691ca16a6dc1dd2)
 
-## Code
+## Setup
 
-- [Original GLNN](glnn_topology/original_glnn/) contains the released model, training, and data files used for the comparison. The source revision is [`80d0f8e`](https://github.com/snap-research/graphless-neural-networks/tree/80d0f8ea66ad49b27336f9c02691ca16a6dc1dd2).
-- [Additions](glnn_topology/additions/) contains the [student update](glnn_topology/additions/training.py), [hop-distance batches](glnn_topology/additions/topology_batches.py), and [losses](glnn_topology/additions/topology/objectives.py).
-
-Each soft-label update minimizes
-
-\[
-L = \operatorname{KL}(p_{\mathrm{teacher}}\Vert p_{\mathrm{student}}) + \lambda T(H).
-\]
-
-\(H\) is the 128-dimensional affine hidden output before ReLU and dropout. The penalty uses a separate batch of 128 nodes. It compares Euclidean distances in \(H\) with hop distances on the symmetrized graph. Both distances share the hop diameter as their divisor.
-
-| Arm | Pairs in the penalty |
-| --- | --- |
-| Plain GLNN | None |
-| TopoAE H₀ | The MSTs of the hop and embedding distances |
-| TopoAE++ | The two MSTs, input births, deaths and strict cascade edges, and embedding births and deaths |
-| All pairs | Every unordered pair in the same node batch |
-
-Each edge family contributes its mean squared distance error. The all-pairs arm uses the same normalized distance error and tests whether choosing pairs by topology helps.
-
-## Run
-
-Use Linux, Python 3.11, and a C++17 compiler. Run these commands from the repository root for a CPU setup.
+Use Linux, Python 3.11 and a C++17 compiler. Run from the extracted project folder.
 
 ```bash
 python3.11 -m venv .venv
 source .venv/bin/activate
 python -m pip install torch==2.4.1 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements.txt
-python -m glnn_topology.additions.topology.native
-python -m glnn_topology.additions.prepare_data
 export DGLBACKEND=pytorch OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-python -m glnn_topology.additions.run --preflight
+python -m glnn_topology.additions.topology.native
 ```
 
-The data command retrieves Cora, CiteSeer, and PubMed from the [pinned CPF data revision](https://github.com/BUPT-GAMMA/CPF/tree/389c01aaf238689ee7b1e5aba127842341e123b6/data) and checks their SHA-256 hashes. Pass `--data` to the runner to use a different data directory.
+The data commands below download datasets from a fixed release. Use `--data` to point to another data folder. With CUDA PyTorch, use `--device cuda:0` for the student. Each run trains fresh models. Use `--out` to keep runs in separate folders.
+
+## Position codes
+
+Hold out 20% of the test nodes. On the remaining graph, draw fixed anchor sets as in P-GNN. With `n` observed nodes, use `L = floor(log2(n))` levels and `2L` sets per level. At level `i`, include each node with probability `2^-i` and redraw empty sets. For each node, record the hop distance to the closest member of each set. Use the largest finite distance plus one for unreachable entries and divide all entries by that same value. [P-GNN paper](https://proceedings.mlr.press/v97/you19b/you19b.pdf#page=5)
+
+The autoencoder follows the TopoAE++ layer order, with widths `input → 256 → 128 → code → 128 → 256 → input`. Each hidden layer uses Linear → ReLU → BatchNorm. The code layer is linear. [TopoAE++ encoder source](https://github.com/MClemot/TopologicalAutoencodersPlusPlus/blob/main/ttk-tcdr/core/base/topologicallyConstrainedDimensionReduction/DimensionReductionModel.cpp#L6-L36)
+
+Both autoencoders start from the same weights and train for 3,000 steps with batches of 128 nodes. TopoAE++ adds a loss for matching code distances to graph hop distances. The student takes the code alongside the node features. The code for an unseen node is the average code of observed neighbors, or a zero vector for a node without observed neighbors. Each seed shares a frozen GraphSAGE teacher across arms. Validation picks the code scale and checkpoint.
 
 ```bash
+python -m glnn_topology.additions.prepare_data --position
+python -m glnn_topology.additions.pgnn --benchmark --dataset cora --device cpu
+python -m glnn_topology.additions.pgnn --device cpu
+```
+
+The full run covers Cora, CiteSeer, PubMed, Amazon Computers and Amazon Photo over ten seeds. Output goes to `runs/pgnn-paper-64d/`. Use `--code-width 128` for 128 features or `--seeds 0` for one seed. The benchmark runs three encoder steps and three student epochs.
+
+For walk-built 64D groups, use the same command with `--walk-groups`. Both autoencoders collect 128 distinct observed nodes per step from five-step walks, starting each walk at a uniformly drawn observed node. Output goes to `runs/pgnn-paper-64d-walk-groups/`.
+
+```bash
+python -m glnn_topology.additions.pgnn --walk-groups --device cpu
+```
+
+## Student loss
+
+The student loss run adds a hop-distance loss to the student's first hidden layer and compares plain GLNN, H₀, the TopoAE++ cascade and an all-pairs loss. Validation picks the loss weight and checkpoint. Test labels are held out until scoring.
+
+```bash
+python -m glnn_topology.additions.prepare_data
+python -m glnn_topology.additions.run --preflight
 python -m glnn_topology.additions.run --benchmark --dataset cora --device cpu
 python -m glnn_topology.additions.run --device cpu
 ```
 
-The benchmark trains for three epochs and records validation timings. The full command evaluates all ten seeds. With CUDA PyTorch, use `--device cuda:0` for the student. The archived run used PyTorch 2.8.0 with CUDA 12.9 and DGL 1.1.3. New runs write to `runs/transductive/` by default. PubMed's uint16 hop cache uses about 742 MiB.
+The full run covers Cora, CiteSeer and PubMed over ten seeds. Output goes to `runs/transductive/`.
 
-## Evaluation
+## Results
 
-The largest connected component and the released CPF splits are used for each citation dataset. Each seed selects 20 training nodes and 30 validation nodes per class. The rest are test nodes. This is transductive, so test-node inputs and graph edges are available during training. Test labels are masked until scoring.
+### Position codes on Cora, CiteSeer, PubMed and Amazon
 
-Within each seed, all arms share the split, frozen teacher, initial student weights, and topology node sequence. Teacher and student checkpoints use validation accuracy with a 200-epoch limit and patience of 50. Each penalized arm selects \(\lambda\) from \(\{0.01, 0.1, 1\}\) on that seed's validation accuracy, with ties going to the lower coefficient. The runner records those choices before loading the selected checkpoints for test evaluation.
+Mean unseen-node accuracy (%) over 30 seeds at 64D. The last column gives the paired gain over plain AE in percentage points and the standard error.
 
-## Archived results
+| Dataset | Plain AE | PCA | True-hop TopoAE++ | Gain over plain AE |
+| --- | ---: | ---: | ---: | ---: |
+| Cora | 78.74 | 79.50 | 79.59 | +0.85 ± 0.31 |
+| CiteSeer | 70.76 | 70.63 | 69.99 | −0.76 ± 0.48 |
+| PubMed | 75.47 | 75.65 | 75.62 | +0.14 ± 0.08 |
+| Amazon Computers | 81.77 | 82.97 | 82.88 | +1.11 ± 0.16 |
+| Amazon Photo | 91.51 | 92.20 | 92.43 | +0.92 ± 0.15 |
+| Mean | 79.65 | 80.19 | 80.10 | +0.45 ± 0.14 |
 
-Mean test accuracy in percent over seeds 0–9. The JSON files include every seed's selected coefficient, validation scores, and test accuracy.
+### Arxiv position codes
 
-| Dataset | GraphSAGE teacher | Plain GLNN | TopoAE H₀ | TopoAE++ | All pairs |
+Mean test accuracy (%) over three seeds. **All test nodes** is the accuracy on the combined set of observed and unseen test nodes.
+
+| GLNN input | Code width | Unseen test nodes | Observed test nodes | All test nodes |
+| --- | ---: | ---: | ---: | ---: |
+| Node features | — | 61.29 | 68.16 | 66.79 |
+| Plain AE | 64 | 64.96 | 68.84 | 68.06 |
+| PCA | 64 | 68.48 | 70.44 | 70.05 |
+| Shuffled-hop TopoAE++ | 64 | 66.25 | 69.98 | 69.24 |
+| True-hop TopoAE++ | 64 | 68.27 | 70.49 | 70.05 |
+| Plain AE | 128 | 65.45 | 68.17 | 67.63 |
+| PCA | 128 | 68.92 | 70.83 | 70.45 |
+| True-hop TopoAE++ | 128 | 68.88 | 70.69 | 70.33 |
+| DeepWalk | 128 | 70.93 | 71.56 | 71.43 |
+
+### Walk-built groups on ogbn-arxiv
+
+Training used groups of 128 observed nodes sampled by five-step walks. On unseen test nodes, 64D TopoAE++ beat PCA-64 by 0.53 ± 0.20 percentage points across five confirmation seeds, with four wins. Across all eight seeds, walk-built TopoAE++ scored 68.72% and PCA-64 scored 68.14%. The paired gain was 0.57 ± 0.15 points, with seven wins.
+
+### Transductive student loss
+
+Mean test accuracy (%) over ten seeds.
+
+| Dataset | Teacher | Plain GLNN | H₀ | TopoAE++ | All pairs |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Cora](results/cora/) | 80.37 | 80.14 | 79.84 | 79.94 | 79.87 |
-| [CiteSeer](results/citeseer/) | 70.20 | 70.75 | 70.53 | 70.10 | 70.54 |
-| [PubMed](results/pubmed/) | 75.74 | 76.68 | 76.75 | 76.59 | 76.62 |
+| Cora | 80.37 | 80.14 | 79.84 | 79.94 | 79.87 |
+| CiteSeer | 70.20 | 70.75 | 70.53 | 70.10 | 70.54 |
+| PubMed | 75.74 | 76.68 | 76.75 | 76.59 | 76.62 |
 
-The largest positive topology change over plain GLNN was H₀'s +0.07 ± 0.11 percentage points on PubMed, using paired standard error. These runs found no clear accuracy gain from the penalty.
+Per-seed scores and full reports are in `results/`.
 
-The repository includes the [GLNN license](glnn_topology/original_glnn/LICENSE) and [native backend notices](glnn_topology/additions/topology/native/NOTICE.md).
+## Papers
 
-This document includes materials generated with TTK (the Topology ToolKit) which is developed by the CNRS & Sorbonne Universite and its contributors. [The Topology ToolKit](https://doi.org/10.1109/TVCG.2017.2743938)
+- Shichang Zhang, Yozen Liu, Yizhou Sun, and Neil Shah. *Graph-less Neural Networks: Teaching Old MLPs New Tricks via Distillation*. ICLR 2022. [GLNN paper](https://arxiv.org/abs/2110.08727)
+- Michael Moor, Max Horn, Bastian Rieck, and Karsten Borgwardt. *Topological Autoencoders*. ICML 2020. [TopoAE paper](https://proceedings.mlr.press/v119/moor20a.html)
+- Mattéo Clémot, Julie Digne, and Julien Tierny. *Topological Autoencoders++: Fast and Accurate Cycle-Aware Dimensionality Reduction*. IEEE TVCG, 2026. [TopoAE++ paper](https://arxiv.org/abs/2502.20215)
+
+The document includes materials generated with TTK (the Topology ToolKit), developed by CNRS, Sorbonne Université and contributors. [The Topology ToolKit](https://doi.org/10.1109/TVCG.2017.2743938)

@@ -1,7 +1,4 @@
-"""Offline CPF inputs and splits for the released GLNN benchmarks."""
-
 from functools import lru_cache
-import hashlib
 from pathlib import Path
 
 import numpy as np
@@ -9,8 +6,7 @@ from scipy import sparse
 from scipy.sparse.csgraph import connected_components
 import torch
 
-from .prepare_data import DATA_ROOT, DATA_SHA256
-
+from .prepare_data import DATA_ROOT, POSITION_DATASETS
 
 
 def _csr(arrays, prefix):
@@ -20,19 +16,14 @@ def _csr(arrays, prefix):
     )
 
 
-@lru_cache(maxsize=len(DATA_SHA256))
+@lru_cache(maxsize=len(POSITION_DATASETS))
 def _read_cpf(dataset, data_root):
     path = data_root / f"{dataset}.npz"
-    with path.open("rb") as stream:
-        if hashlib.file_digest(stream, "sha256").hexdigest() != DATA_SHA256[dataset]:
-            raise ValueError(f"{path} differs from the released CPF data")
-        stream.seek(0)
-        with np.load(stream, allow_pickle=False) as arrays:
-            adjacency = _csr(arrays, "adj").astype(np.float32)
-            features = _csr(arrays, "attr")
-            targets = arrays["labels"]
+    with np.load(path, allow_pickle=False) as arrays:
+        adjacency = _csr(arrays, "adj").astype(np.float32)
+        features = _csr(arrays, "attr")
+        targets = arrays["labels"]
 
-    # Preserve the upstream CPF largest-component ordering of original node IDs.
     adjacency.data.fill(1)
     adjacency = adjacency + adjacency.T
     adjacency.data.fill(1)
@@ -42,11 +33,11 @@ def _read_cpf(dataset, data_root):
     adjacency.eliminate_zeros()
     _, component = connected_components(adjacency)
     largest = np.argsort(np.bincount(component))[-1]
+    # Keep CPF's original node order within the component.
     nodes = np.flatnonzero(component == largest)
     adjacency = adjacency[nodes][:, nodes] + sparse.eye(len(nodes))
 
-    # The original DGL graph reads the normalized matrix's COO order and uses
-    # only the edge endpoints. Keep that order for seeded SAGE sampling.
+    # Preserve COO edge order for seeded SAGE sampling.
     inverse_degree = np.power(np.asarray(adjacency.sum(axis=1)).ravel(), -1)
     edges = (sparse.diags(inverse_degree) @ adjacency).tocoo()
     features = torch.from_numpy(features[nodes].toarray().astype(np.float32, copy=False))
@@ -56,8 +47,7 @@ def _read_cpf(dataset, data_root):
 
 
 def load_graph_arrays(dataset, split_seed, data_root=DATA_ROOT, *, labelrate_train=20, labelrate_val=30):
-    """Return GLNN's COO graph, dense features, labels and seeded CPF split."""
-    if dataset not in DATA_SHA256:
+    if dataset not in POSITION_DATASETS:
         raise ValueError(f"Unsupported CPF dataset {dataset!r}")
     if labelrate_train < 1 or labelrate_val < 1:
         raise ValueError("Expected positive per-class training and validation sizes")
@@ -76,7 +66,6 @@ def load_graph_arrays(dataset, split_seed, data_root=DATA_ROOT, *, labelrate_tra
 
 
 def load_graph(dataset, split_seed, data_root=DATA_ROOT, *, labelrate_train=20, labelrate_val=30):
-    """Build the same CPU DGL graph and split tensors as upstream load_cpf_data."""
     import dgl
 
     edges, features, labels, *split = load_graph_arrays(

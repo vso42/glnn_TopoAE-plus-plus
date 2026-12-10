@@ -1,5 +1,3 @@
-"""Hop-distance regularizers on a sampled batch of citation-graph nodes."""
-
 from functools import lru_cache
 from pathlib import Path
 
@@ -18,7 +16,6 @@ def _unordered_pairs(node_count):
 
 
 def prepare_target(hops_batch, *, rips_library=None):
-    """Select source families and normalize by the imputed hop diameter."""
     if torch.is_tensor(hops_batch):
         hops_batch = hops_batch.detach().cpu().numpy()
     hops = np.array(hops_batch, dtype=np.float64, copy=True)
@@ -28,6 +25,7 @@ def prepare_target(hops_batch, *, rips_library=None):
         raise ValueError("Expected a nonnegative symmetric hop matrix with zero diagonal")
     finite = np.isfinite(hops)
     if not finite.all():
+        # Put disconnected pairs beyond the finite hop diameter.
         hops[~finite] = hops[finite].max() + 1.0
     left, right = _unordered_pairs(len(hops)).T
     if not np.isfinite(hops).all() or np.any(hops[left, right] <= 0):
@@ -43,13 +41,6 @@ def prepare_target(hops_batch, *, rips_library=None):
 
 
 def topology_loss(z_batch, target, arm):
-    """Return differentiable squared distortion for one minibatch.
-
-    H0 sums the input MST and code MST family means. The asymmetric cascade
-    keeps those terms and adds the input births, deaths, and strict pivots and
-    the code births and deaths. Empty families have zero contribution. The
-    all-pairs control averages the residual over all unordered node pairs.
-    """
     if arm not in ARMS:
         raise ValueError(f"Unrecognized topology objective {arm!r}")
     size = len(target["hops"])
@@ -65,6 +56,7 @@ def topology_loss(z_batch, target, arm):
         if arm == "h0":
             families = (source[0].numpy(), selected[0])
         else:
+            # Only the input contributes strict pivots.
             families = (*[edges.numpy() for edges in source], *selected[:3])
 
     families = [edges for edges in families if len(edges)]
@@ -73,6 +65,7 @@ def topology_loss(z_batch, target, arm):
     left, right = source_left.to(z_batch.device), source_right.to(z_batch.device)
     hops = target["hops"][source_left, source_right].to(device=z_batch.device, dtype=z_batch.dtype)
     counts = np.array([len(edges) for edges in families])
+    # Average each nonempty family before summing.
     weights = z_batch.new_tensor(np.repeat(1.0 / counts, counts))
     residual = (code[left, right] - hops) / target["scale"]
     return (weights * residual.square()).sum()

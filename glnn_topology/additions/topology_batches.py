@@ -1,7 +1,5 @@
-"""Shared exact hop targets for the GLNN student regularizers."""
-
 import fcntl
-import hashlib
+from hashlib import sha256
 from operator import index
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -32,15 +30,7 @@ def _undirected_graph(adjacency):
     return graph
 
 
-def _graph_digest(graph):
-    fingerprint = hashlib.sha256()
-    for array in (graph.shape, graph.indptr, graph.indices):
-        fingerprint.update(np.asarray(array, dtype="<i8").tobytes())
-    return fingerprint.hexdigest()
-
-
 def _publish(path, build):
-    """Share complete cache artifacts across workers and resumed runs."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.with_suffix(".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
@@ -57,24 +47,29 @@ def _publish(path, build):
 
 
 class TopologySchedule:
-    """Cache exact hops and input edge families for matched node batches."""
-
     def __init__(self, adjacency, *, seed, cache_dir, batch_size=128,
-                 rips_library=DEFAULT_RIPS_LIBRARY):
+                 rips_library=DEFAULT_RIPS_LIBRARY, node_batches=None):
         if batch_size < 2:
             raise ValueError("Topology batches need at least two nodes")
         self.graph = _undirected_graph(adjacency)
-        self.graph_sha256 = _graph_digest(self.graph)
         self.node_count = self.graph.shape[0]
         self.batch_size = min(batch_size, self.node_count)
         self.rips_library = Path(rips_library).resolve()
-        with self.rips_library.open("rb") as library:
-            self.native_sha256 = hashlib.file_digest(library, "sha256").hexdigest()
-        self.cache_dir = Path(cache_dir).resolve() / f"hop-uint16-v1-{self.graph_sha256}"
-        self.target_dir = (self.cache_dir / f"families-v1-{self.native_sha256}"
-                           / f"batch-{self.batch_size}-seed-{seed}")
+        # The caller gives each graph its own cache directory for this run.
+        self.cache_dir = Path(cache_dir).resolve()
+        self.target_dir = self.cache_dir / f"batch-{self.batch_size}-seed-{seed}"
         self._rng = np.random.default_rng(seed)
         self._node_batches = []
+        self._fixed_batches = None
+        if node_batches is not None:
+            nodes = np.asarray(node_batches)
+            if (nodes.ndim != 2 or not len(nodes) or nodes.shape[1] != self.batch_size
+                    or not np.issubdtype(nodes.dtype, np.integer) or nodes.min() < 0
+                    or nodes.max() >= self.node_count or np.any(np.diff(np.sort(nodes, axis=1), axis=1) == 0)):
+                raise ValueError("Expected groups of distinct observed nodes")
+            self._fixed_batches = nodes.astype("<u2")
+            digest = sha256(self._fixed_batches.tobytes()).hexdigest()
+            self.target_dir = self.target_dir / digest
         self._distances = None
         self._cached_block = -1
         self._target_block = None
@@ -105,14 +100,16 @@ class TopologySchedule:
     def _nodes_for_block(self, block):
         start = TARGET_BLOCK_SIZE * block
         stop = start + TARGET_BLOCK_SIZE
+        if self._fixed_batches is not None:
+            return self._fixed_batches[start:stop]
         while len(self._node_batches) < stop:
             self._node_batches.append(self._rng.choice(self.node_count, size=self.batch_size, replace=False))
         return np.asarray(self._node_batches[start:stop], dtype=np.uint16)
 
     def _build_target_block(self, temporary, node_batches):
         distances = self._hop_matrix()
-        hop_batches = np.empty((TARGET_BLOCK_SIZE, self.batch_size, self.batch_size), dtype=np.uint16)
-        offsets = np.empty((TARGET_BLOCK_SIZE, INPUT_FAMILIES + 1), dtype=np.int64)
+        hop_batches = np.empty((len(node_batches), self.batch_size, self.batch_size), dtype=np.uint16)
+        offsets = np.empty((len(node_batches), INPUT_FAMILIES + 1), dtype=np.int64)
         edge_batches = []
         cursor = 0
         for step, nodes in enumerate(node_batches):
@@ -139,8 +136,8 @@ class TopologySchedule:
         with np.load(path, allow_pickle=False) as cache:
             nodes, hops, offsets, edges = (cache[name] for name in ("nodes", "hops", "offsets", "edges"))
         if (not np.array_equal(nodes, expected_nodes) or hops.dtype != np.uint16
-                or hops.shape != (TARGET_BLOCK_SIZE, self.batch_size, self.batch_size)
-                or offsets.shape != (TARGET_BLOCK_SIZE, INPUT_FAMILIES + 1)
+                or hops.shape != (len(expected_nodes), self.batch_size, self.batch_size)
+                or offsets.shape != (len(expected_nodes), INPUT_FAMILIES + 1)
                 or offsets.dtype != np.int64 or edges.ndim != 2 or edges.shape[1] != 2
                 or edges.dtype != (np.uint8 if self.batch_size <= 256 else np.uint16)
                 or offsets[0, 0] != 0 or offsets[-1, -1] != len(edges)
@@ -157,6 +154,8 @@ class TopologySchedule:
         step = index(step)
         if step < 0:
             raise ValueError("Topology batch steps are zero-based")
+        if self._fixed_batches is not None and step >= len(self._fixed_batches):
+            raise IndexError("No fixed topology group for this step")
         block, offset = divmod(step, TARGET_BLOCK_SIZE)
         nodes, hops, offsets, edges = self._load_target_block(block)
         matrix = hops[offset].astype(np.float64)

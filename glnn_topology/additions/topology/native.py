@@ -1,5 +1,3 @@
-"""Build and call the Ripser backend used to select topology loss edges."""
-
 import argparse
 import ctypes
 from functools import lru_cache
@@ -69,7 +67,7 @@ def backend(count, library):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description="Build and call the Ripser backend used to select topology loss edges.")
     parser.add_argument("--output", type=Path, default=DEFAULT_RIPS_LIBRARY)
     parser.add_argument("--compiler", default="c++")
     args = parser.parse_args()

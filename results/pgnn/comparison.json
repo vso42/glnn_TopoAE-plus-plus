@@ -1,0 +1,1741 @@
+{
+  "source_archive": "gpu-459262f7",
+  "source_per_seed_sha256": "7acf92e6ba32edca486f571ceb1544da141398f298e778befed8c1c60ecd868b",
+  "setting": "inductive",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "factor": 2,
+  "code_width": 64,
+  "datasets": {
+    "cora": {
+      "seed_results": [
+        {
+          "seed": 0,
+          "anchor_sets": 242,
+          "anchor_sets_sha256": "ad1e252860dc34f7d91323ac35bd8bab0ffb28587605aeae2c9f2254d9d8b86a",
+          "cloud_ids_sha256": "653c32ddb48f2b78bcc4fea9ad2d4715a7ee55b8f174caecfadb76c314d7f8cb",
+          "observed_nodes": 2058,
+          "test_nodes": 427,
+          "observed_test_nodes": 1708,
+          "teacher_targets_sha256": "f9fbf3558d1b6f9d9c12fd3ae0ab60c781467f2356aded99bfb0eb1c3d76290f",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7400468587875366,
+              "observed_test_accuracy": 0.811475396156311,
+              "scale": 0.0,
+              "val_accuracy": 0.8428571820259094
+            },
+            "set_ae": {
+              "test_accuracy": 0.7915691137313843,
+              "observed_test_accuracy": 0.824355959892273,
+              "scale": 0.3,
+              "val_accuracy": 0.8333333730697632
+            },
+            "set_cascade": {
+              "test_accuracy": 0.800936758518219,
+              "observed_test_accuracy": 0.817915678024292,
+              "scale": 0.3,
+              "val_accuracy": 0.8190476298332214
+            }
+          }
+        },
+        {
+          "seed": 1,
+          "anchor_sets": 242,
+          "anchor_sets_sha256": "fd1cc7fa3af37cd3819a95ec721c7945b644ff553c3faf914ebf1479d4dd4e59",
+          "cloud_ids_sha256": "073a2e44d1620c4bff81d3af7b15ccb7865e444fa42ddc644fe0a02d673e6bfc",
+          "observed_nodes": 2058,
+          "test_nodes": 427,
+          "observed_test_nodes": 1708,
+          "teacher_targets_sha256": "18c72c8772061d2bcf9530eda11e067db79e20a4bb83296ad3fbe26aecd33d42",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7517564296722412,
+              "observed_test_accuracy": 0.7810304164886475,
+              "scale": 0.0,
+              "val_accuracy": 0.8476190567016602
+            },
+            "set_ae": {
+              "test_accuracy": 0.7892271876335144,
+              "observed_test_accuracy": 0.8021077513694763,
+              "scale": 0.3,
+              "val_accuracy": 0.8476190567016602
+            },
+            "set_cascade": {
+              "test_accuracy": 0.7845433354377747,
+              "observed_test_accuracy": 0.8085480332374573,
+              "scale": 0.3,
+              "val_accuracy": 0.8428571820259094
+            }
+          }
+        },
+        {
+          "seed": 2,
+          "anchor_sets": 242,
+          "anchor_sets_sha256": "b867e9c94d087996eaa055bef6c1ab8c98306cc3f7b9525c6d2c6cff325f2e22",
+          "cloud_ids_sha256": "b25083429671d4c889150c8af692f5bb34114f515e6374d7b1f81cc99d7f90b0",
+          "observed_nodes": 2058,
+          "test_nodes": 427,
+          "observed_test_nodes": 1708,
+          "teacher_targets_sha256": "29042d0d703ce3cd641d0c8515238f03e906b76dafc2391e03fe94b3795880e4",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7447306513786316,
+              "observed_test_accuracy": 0.8097189664840698,
+              "scale": 0.0,
+              "val_accuracy": 0.8047619462013245
+            },
+            "set_ae": {
+              "test_accuracy": 0.8056206107139587,
+              "observed_test_accuracy": 0.8138173222541809,
+              "scale": 1.0,
+              "val_accuracy": 0.8190476298332214
+            },
+            "set_cascade": {
+              "test_accuracy": 0.8149883151054382,
+              "observed_test_accuracy": 0.8067915439605713,
+              "scale": 1.0,
+              "val_accuracy": 0.8285714387893677
+            }
+          }
+        },
+        {
+          "seed": 3,
+          "anchor_sets": 242,
+          "anchor_sets_sha256": "441c215806eacf67bd20d16eaff18e7dae0a9a428aee7f311fb41e314595eb91",
+          "cloud_ids_sha256": "4cd2b4c0e5999d30d6813a40d12777667894ddb6da083fec99d640b794793153",
+          "observed_nodes": 2058,
+          "test_nodes": 427,
+          "observed_test_nodes": 1708,
+          "teacher_targets_sha256": "f1aa7ba84c415f2bced70a52df1b9e1fe359422e927621588302680e9e5f0807",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7447306513786316,
+              "observed_test_accuracy": 0.7728337049484253,
+              "scale": 0.0,
+              "val_accuracy": 0.8047619462013245
+            },
+            "set_ae": {
+              "test_accuracy": 0.756440281867981,
+              "observed_test_accuracy": 0.7915691137313843,
+              "scale": 0.3,
+              "val_accuracy": 0.8619047999382019
+            },
+            "set_cascade": {
+              "test_accuracy": 0.7915691137313843,
+              "observed_test_accuracy": 0.800936758518219,
+              "scale": 0.3,
+              "val_accuracy": 0.8523809909820557
+            }
+          }
+        },
+        {
+          "seed": 4,
+          "anchor_sets": 242,
+          "anchor_sets_sha256": "ffe9375ede47fc55fcbe7369cb0350157992d06ce3513b469cb9da2686bb46b5",
+          "cloud_ids_sha256": "9aa071027ced6dcdec74afaa117541313ebf1a17c2bbf3473fb6b60468979e89",
+          "observed_nodes": 2058,
+          "test_nodes": 427,
+          "observed_test_nodes": 1708,
+          "teacher_targets_sha256": "55694eb9e385fdf6a3cb3e222573e65b5e0641dde60eea8001472634a84b2e23",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7494145035743713,
+              "observed_test_accuracy": 0.8138173222541809,
+              "scale": 0.0,
+              "val_accuracy": 0.7952381372451782
+            },
+            "set_ae": {
+              "test_accuracy": 0.8056206107139587,
+              "observed_test_accuracy": 0.8120608925819397,
+              "scale": 1.0,
+              "val_accuracy": 0.8047619462013245
+            },
+            "set_cascade": {
+              "test_accuracy": 0.8056206107139587,
+              "observed_test_accuracy": 0.8097189664840698,
+              "scale": 0.3,
+              "val_accuracy": 0.8047619462013245
+            }
+          }
+        },
+        {
+          "seed": 5,
+          "anchor_sets": 242,
+          "anchor_sets_sha256": "d2b24d5ce2c8d166b3b134360c4c52df817ef93e71b7297c07cf876c04defa1e",
+          "cloud_ids_sha256": "1be6f43e65624acf51694971a25949b8ae7a12e2a861cec5966570b4f439e7a6",
+          "observed_nodes": 2058,
+          "test_nodes": 427,
+          "observed_test_nodes": 1708,
+          "teacher_targets_sha256": "4c5a238f601b81b378cad501b7450bc070f0195e26fc3ee1ffeeac646f6acc60",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7423887848854065,
+              "observed_test_accuracy": 0.7628805637359619,
+              "scale": 0.0,
+              "val_accuracy": 0.8476190567016602
+            },
+            "set_ae": {
+              "test_accuracy": 0.8173301815986633,
+              "observed_test_accuracy": 0.7898126244544983,
+              "scale": 0.3,
+              "val_accuracy": 0.8619047999382019
+            },
+            "set_cascade": {
+              "test_accuracy": 0.8196721076965332,
+              "observed_test_accuracy": 0.7822014093399048,
+              "scale": 0.3,
+              "val_accuracy": 0.8666666746139526
+            }
+          }
+        },
+        {
+          "seed": 6,
+          "anchor_sets": 242,
+          "anchor_sets_sha256": "7752fa77736e240ada857ebf036461d02331bd66c326970841314e320c864755",
+          "cloud_ids_sha256": "0b285af8656c9f75cf41823d11c07f0a4984e71530edb012c2db9d2df23d16d7",
+          "observed_nodes": 2058,
+          "test_nodes": 427,
+          "observed_test_nodes": 1708,
+          "teacher_targets_sha256": "37352f420ff0b399504d78c42cefd7d18c72bdd71a4f5cda0b9862df9da21639",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7377049326896667,
+              "observed_test_accuracy": 0.7868852615356445,
+              "scale": 0.0,
+              "val_accuracy": 0.8190476298332214
+            },
+            "set_ae": {
+              "test_accuracy": 0.7704917788505554,
+              "observed_test_accuracy": 0.794496476650238,
+              "scale": 0.3,
+              "val_accuracy": 0.8142857551574707
+            },
+            "set_cascade": {
+              "test_accuracy": 0.7587822079658508,
+              "observed_test_accuracy": 0.7792739868164062,
+              "scale": 0.3,
+              "val_accuracy": 0.8047619462013245
+            }
+          }
+        },
+        {
+          "seed": 7,
+          "anchor_sets": 242,
+          "anchor_sets_sha256": "1cd5cacdf90d2513da40cb4a579166f538c809988d1a1578db598a6a7cec5999",
+          "cloud_ids_sha256": "3efa148e5f66f52e946777248526c7f5e763ecf34829525b28914f5c39322dc9",
+          "observed_nodes": 2058,
+          "test_nodes": 427,
+          "observed_test_nodes": 1708,
+          "teacher_targets_sha256": "f65098c0e6b3026a1fa8a32132b075039602037de8c2c1cca860c6871445b415",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7166276574134827,
+              "observed_test_accuracy": 0.7857142686843872,
+              "scale": 0.0,
+              "val_accuracy": 0.8380952477455139
+            },
+            "set_ae": {
+              "test_accuracy": 0.7400468587875366,
+              "observed_test_accuracy": 0.8003512620925903,
+              "scale": 0.3,
+              "val_accuracy": 0.8476190567016602
+            },
+            "set_cascade": {
+              "test_accuracy": 0.7447306513786316,
+              "observed_test_accuracy": 0.7868852615356445,
+              "scale": 0.3,
+              "val_accuracy": 0.8380952477455139
+            }
+          }
+        },
+        {
+          "seed": 8,
+          "anchor_sets": 242,
+          "anchor_sets_sha256": "5f8c9e813e88ada09853127f279578c8ec0a29a397d84468ad686dda16b319b1",
+          "cloud_ids_sha256": "fefd444e59c7ffdee1b424bd15b7d664628ad82179a040cf83a1c07746d2e296",
+          "observed_nodes": 2058,
+          "test_nodes": 427,
+          "observed_test_nodes": 1708,
+          "teacher_targets_sha256": "a87440b5124e1ccab5ffd504f1c46049b9fc194f46c7fd08a30762d7f2061b38",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7213114500045776,
+              "observed_test_accuracy": 0.824355959892273,
+              "scale": 0.0,
+              "val_accuracy": 0.8285714387893677
+            },
+            "set_ae": {
+              "test_accuracy": 0.7751756310462952,
+              "observed_test_accuracy": 0.8225995302200317,
+              "scale": 0.3,
+              "val_accuracy": 0.8333333730697632
+            },
+            "set_cascade": {
+              "test_accuracy": 0.7681499123573303,
+              "observed_test_accuracy": 0.8307962417602539,
+              "scale": 0.3,
+              "val_accuracy": 0.8238095641136169
+            }
+          }
+        },
+        {
+          "seed": 9,
+          "anchor_sets": 242,
+          "anchor_sets_sha256": "9f0c2b75ae7f7b7d29a93e610523bb8049efc2975c22efba4151891574121ea6",
+          "cloud_ids_sha256": "85bf689df3ebbc17583c0d84a9e8271881a2bfaf62215233cd17a6dc2cd27102",
+          "observed_nodes": 2058,
+          "test_nodes": 427,
+          "observed_test_nodes": 1708,
+          "teacher_targets_sha256": "d3fe9d443552bc4f86bc7915bca2eca696bc5d922a3e3013b02c5f9b922213b1",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7259953022003174,
+              "observed_test_accuracy": 0.7781030535697937,
+              "scale": 0.0,
+              "val_accuracy": 0.800000011920929
+            },
+            "set_ae": {
+              "test_accuracy": 0.7587822079658508,
+              "observed_test_accuracy": 0.7833723425865173,
+              "scale": 0.3,
+              "val_accuracy": 0.7952381372451782
+            },
+            "set_cascade": {
+              "test_accuracy": 0.7868852615356445,
+              "observed_test_accuracy": 0.794496476650238,
+              "scale": 0.3,
+              "val_accuracy": 0.8047619462013245
+            }
+          }
+        }
+      ],
+      "summary": {
+        "test_accuracy": {
+          "accuracy_percent": {
+            "plain": 73.74707221984863,
+            "set_ae": 78.10304462909698,
+            "set_cascade": 78.75878274440765
+          },
+          "cascade_minus_ae": {
+            "mean_pp": 0.655738115310669,
+            "se_pp": 0.4720129944371153,
+            "wins": 6,
+            "n": 10
+          },
+          "cascade_minus_glnn": {
+            "mean_pp": 5.011710524559021,
+            "se_pp": 0.583342527132406,
+            "wins": 10,
+            "n": 10
+          }
+        },
+        "observed_test_accuracy": {
+          "accuracy_percent": {
+            "plain": 79.26814913749695,
+            "set_ae": 80.3454327583313,
+            "set_cascade": 80.17564356327057
+          },
+          "cascade_minus_ae": {
+            "mean_pp": -0.16978919506072998,
+            "se_pp": 0.30887707724963726,
+            "wins": 4,
+            "n": 10
+          },
+          "cascade_minus_glnn": {
+            "mean_pp": 0.9074944257736206,
+            "se_pp": 0.4127304238111135,
+            "wins": 7,
+            "n": 10
+          }
+        }
+      }
+    },
+    "citeseer": {
+      "seed_results": [
+        {
+          "seed": 0,
+          "anchor_sets": 200,
+          "anchor_sets_sha256": "730ddbe20b366e794f70565c209d7637c5095dd88d9d388b5a0098c7b8cc7adc",
+          "cloud_ids_sha256": "d5ae0e152bbf27372e153bfd3ac92c97ee81946bf5ecac2426b79c105d2343a7",
+          "observed_nodes": 1748,
+          "test_nodes": 362,
+          "observed_test_nodes": 1448,
+          "teacher_targets_sha256": "06128f756d820a284dace1b8217f58c0ec071cc0910708e76b6e4cf660d98032",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7182320356369019,
+              "observed_test_accuracy": 0.7147790193557739,
+              "scale": 0.0,
+              "val_accuracy": 0.694444477558136
+            },
+            "set_ae": {
+              "test_accuracy": 0.7016574740409851,
+              "observed_test_accuracy": 0.6843922734260559,
+              "scale": 0.3,
+              "val_accuracy": 0.699999988079071
+            },
+            "set_cascade": {
+              "test_accuracy": 0.6850828528404236,
+              "observed_test_accuracy": 0.6878452897071838,
+              "scale": 0.3,
+              "val_accuracy": 0.699999988079071
+            }
+          }
+        },
+        {
+          "seed": 1,
+          "anchor_sets": 200,
+          "anchor_sets_sha256": "3341c15e3d88dceaf2bde66c88e6a84b785352d3b286091c818f03b204b552b1",
+          "cloud_ids_sha256": "d3365a728ad594ffa12b0370bb7f991f852f2b20138612c7d3673390c24cb8cf",
+          "observed_nodes": 1748,
+          "test_nodes": 362,
+          "observed_test_nodes": 1448,
+          "teacher_targets_sha256": "4089492953f1d6fa46283c60b8bef6f6655c663747261e75113bb9547ddc1bad",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7099447250366211,
+              "observed_test_accuracy": 0.7382596731185913,
+              "scale": 0.0,
+              "val_accuracy": 0.7111111283302307
+            },
+            "set_ae": {
+              "test_accuracy": 0.7237569093704224,
+              "observed_test_accuracy": 0.7444751262664795,
+              "scale": 0.3,
+              "val_accuracy": 0.7111111283302307
+            },
+            "set_cascade": {
+              "test_accuracy": 0.7348066568374634,
+              "observed_test_accuracy": 0.7479282021522522,
+              "scale": 1.0,
+              "val_accuracy": 0.7166666984558105
+            }
+          }
+        },
+        {
+          "seed": 2,
+          "anchor_sets": 200,
+          "anchor_sets_sha256": "6319a3cbcb7b8627d71cdf59b14bee7c39088d27b2e9c9eaebdc0c8b01f29b07",
+          "cloud_ids_sha256": "7b670cb953f79cea153a19e5f1aa173b30fb3dccffad0effe8a108fc1783352a",
+          "observed_nodes": 1748,
+          "test_nodes": 362,
+          "observed_test_nodes": 1448,
+          "teacher_targets_sha256": "1a35818a0f0adbc002e9f1ce19c2b193a1cfafcd935ecd84ec9e5891da77bec8",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7127071619033813,
+              "observed_test_accuracy": 0.700276255607605,
+              "scale": 0.0,
+              "val_accuracy": 0.6888889074325562
+            },
+            "set_ae": {
+              "test_accuracy": 0.6988950371742249,
+              "observed_test_accuracy": 0.7064917087554932,
+              "scale": 1.0,
+              "val_accuracy": 0.699999988079071
+            },
+            "set_cascade": {
+              "test_accuracy": 0.6961326003074646,
+              "observed_test_accuracy": 0.7140883803367615,
+              "scale": 0.3,
+              "val_accuracy": 0.699999988079071
+            }
+          }
+        },
+        {
+          "seed": 3,
+          "anchor_sets": 200,
+          "anchor_sets_sha256": "5256f15316b7ceb5d4a73a8a97890b11703fe01de01e790eb5560f85e1a87cc4",
+          "cloud_ids_sha256": "af48ed4030278b522f1975a8f9b1d26abffbe5d7987d3057cb75806cf518132e",
+          "observed_nodes": 1748,
+          "test_nodes": 362,
+          "observed_test_nodes": 1448,
+          "teacher_targets_sha256": "a6cb72cdf2e21e9cf9e02f957b849ba237d271dac7575d529f2e1779346bb8b7",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.6988950371742249,
+              "observed_test_accuracy": 0.7285911440849304,
+              "scale": 0.0,
+              "val_accuracy": 0.7111111283302307
+            },
+            "set_ae": {
+              "test_accuracy": 0.6740331649780273,
+              "observed_test_accuracy": 0.6968231797218323,
+              "scale": 0.3,
+              "val_accuracy": 0.7111111283302307
+            },
+            "set_cascade": {
+              "test_accuracy": 0.6988950371742249,
+              "observed_test_accuracy": 0.6954419612884521,
+              "scale": 0.3,
+              "val_accuracy": 0.694444477558136
+            }
+          }
+        },
+        {
+          "seed": 4,
+          "anchor_sets": 200,
+          "anchor_sets_sha256": "e04dfbbfacb8b29d67213dfee25348dd3cb47b3046a94ad0f5628415b1ac0915",
+          "cloud_ids_sha256": "f899cd2c74fde66014e828efc1e93fb3ba48877a1ca42fc46a92d4bd19314a84",
+          "observed_nodes": 1748,
+          "test_nodes": 362,
+          "observed_test_nodes": 1448,
+          "teacher_targets_sha256": "c67b89e61df5bd392b7950333d3e17f4ce86f1504b9a0c80d6f51e6ba6902ad8",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.6270717978477478,
+              "observed_test_accuracy": 0.7064917087554932,
+              "scale": 0.0,
+              "val_accuracy": 0.694444477558136
+            },
+            "set_ae": {
+              "test_accuracy": 0.6574585437774658,
+              "observed_test_accuracy": 0.7044199109077454,
+              "scale": 0.3,
+              "val_accuracy": 0.7055555582046509
+            },
+            "set_cascade": {
+              "test_accuracy": 0.6767956018447876,
+              "observed_test_accuracy": 0.7133978009223938,
+              "scale": 0.3,
+              "val_accuracy": 0.694444477558136
+            }
+          }
+        },
+        {
+          "seed": 5,
+          "anchor_sets": 200,
+          "anchor_sets_sha256": "2813dbba42f43001f122f46587502a98e8ba815be924092d2b60f335d685c84f",
+          "cloud_ids_sha256": "e7817f13c28809b622781e41ce5c84d84056708336c8ef2a8047391c9884f3e2",
+          "observed_nodes": 1748,
+          "test_nodes": 362,
+          "observed_test_nodes": 1448,
+          "teacher_targets_sha256": "c46ec28138b2c0ab5299eae67055c054632bbdfe3cd1156e922028f87901e339",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.6546961069107056,
+              "observed_test_accuracy": 0.6636740565299988,
+              "scale": 0.0,
+              "val_accuracy": 0.6333333253860474
+            },
+            "set_ae": {
+              "test_accuracy": 0.6685082912445068,
+              "observed_test_accuracy": 0.6643646359443665,
+              "scale": 0.3,
+              "val_accuracy": 0.6388888955116272
+            },
+            "set_cascade": {
+              "test_accuracy": 0.6491712927818298,
+              "observed_test_accuracy": 0.6636740565299988,
+              "scale": 1.0,
+              "val_accuracy": 0.6333333253860474
+            }
+          }
+        },
+        {
+          "seed": 6,
+          "anchor_sets": 200,
+          "anchor_sets_sha256": "c146ef5c2dfe047255cb51519b0815c0106ed8e8ca34b1224b9773daac3a817e",
+          "cloud_ids_sha256": "ee594c5bb71f3664f661b46bd217fcdc5f1829ca12acadd0adca289662bd7071",
+          "observed_nodes": 1748,
+          "test_nodes": 362,
+          "observed_test_nodes": 1448,
+          "teacher_targets_sha256": "ac0e69dee885e51f34950fa782350e8e14a21e681a0ca1a389a2091f642c4268",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7071823477745056,
+              "observed_test_accuracy": 0.6781768202781677,
+              "scale": 0.0,
+              "val_accuracy": 0.6833333373069763
+            },
+            "set_ae": {
+              "test_accuracy": 0.7154695987701416,
+              "observed_test_accuracy": 0.6816298365592957,
+              "scale": 0.3,
+              "val_accuracy": 0.6833333373069763
+            },
+            "set_cascade": {
+              "test_accuracy": 0.7071823477745056,
+              "observed_test_accuracy": 0.6526243090629578,
+              "scale": 0.3,
+              "val_accuracy": 0.6777777671813965
+            }
+          }
+        },
+        {
+          "seed": 7,
+          "anchor_sets": 200,
+          "anchor_sets_sha256": "0ba234bcf07d29e05ccd79bb25055c9aa51865d631f592da169775abe9cfea49",
+          "cloud_ids_sha256": "83dd9ee9ef5cb2769efa93112ec5115d05ce39bcbdb0f99f61b251a5c47c90d9",
+          "observed_nodes": 1748,
+          "test_nodes": 362,
+          "observed_test_nodes": 1448,
+          "teacher_targets_sha256": "446a2728d439b7b7ff3223ddea2d32d1e1e317a1cb38e8259aa978b88df763b9",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7292817831039429,
+              "observed_test_accuracy": 0.7313535809516907,
+              "scale": 0.0,
+              "val_accuracy": 0.7555555701255798
+            },
+            "set_ae": {
+              "test_accuracy": 0.7292817831039429,
+              "observed_test_accuracy": 0.7292817831039429,
+              "scale": 0.3,
+              "val_accuracy": 0.7611111402511597
+            },
+            "set_cascade": {
+              "test_accuracy": 0.7320442199707031,
+              "observed_test_accuracy": 0.7272099256515503,
+              "scale": 0.3,
+              "val_accuracy": 0.7611111402511597
+            }
+          }
+        },
+        {
+          "seed": 8,
+          "anchor_sets": 200,
+          "anchor_sets_sha256": "113883a3a897dced69ef17129070965efd9be28c03e2a76f06edc92c684ec5da",
+          "cloud_ids_sha256": "e28f7ed21f69552098dce7ba7cf5253750c1964eddb668d40e71a1a973c586cd",
+          "observed_nodes": 1748,
+          "test_nodes": 362,
+          "observed_test_nodes": 1448,
+          "teacher_targets_sha256": "70d00a8a878ce95e67efdfd369ed71b5cc5d036de5bd82df9c2862b73b243834",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7292817831039429,
+              "observed_test_accuracy": 0.6761049628257751,
+              "scale": 0.0,
+              "val_accuracy": 0.6611111164093018
+            },
+            "set_ae": {
+              "test_accuracy": 0.6823204159736633,
+              "observed_test_accuracy": 0.6512430906295776,
+              "scale": 0.3,
+              "val_accuracy": 0.6666666865348816
+            },
+            "set_cascade": {
+              "test_accuracy": 0.7016574740409851,
+              "observed_test_accuracy": 0.6477900743484497,
+              "scale": 1.0,
+              "val_accuracy": 0.6666666865348816
+            }
+          }
+        },
+        {
+          "seed": 9,
+          "anchor_sets": 200,
+          "anchor_sets_sha256": "9bbd3a40c82d61467ae2e1d8cae9737115ba48e46bbf33bc2574c22380f633ec",
+          "cloud_ids_sha256": "612988f82d4714e74dc6785ab75eb4b92f94452fe5b5afc88cedbcb4a6792b60",
+          "observed_nodes": 1748,
+          "test_nodes": 362,
+          "observed_test_nodes": 1448,
+          "teacher_targets_sha256": "40fdb2f27ae829764e1460030b16a8d5326e31e71967cc4030f568737db4f556",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7182320356369019,
+              "observed_test_accuracy": 0.6761049628257751,
+              "scale": 0.0,
+              "val_accuracy": 0.699999988079071
+            },
+            "set_ae": {
+              "test_accuracy": 0.6933701634407043,
+              "observed_test_accuracy": 0.6871547102928162,
+              "scale": 0.3,
+              "val_accuracy": 0.7055555582046509
+            },
+            "set_cascade": {
+              "test_accuracy": 0.7044199109077454,
+              "observed_test_accuracy": 0.6719613075256348,
+              "scale": 1.0,
+              "val_accuracy": 0.7055555582046509
+            }
+          }
+        }
+      ],
+      "summary": {
+        "test_accuracy": {
+          "accuracy_percent": {
+            "plain": 70.05524814128876,
+            "set_ae": 69.44751381874084,
+            "set_cascade": 69.86187994480133
+          },
+          "cascade_minus_ae": {
+            "mean_pp": 0.41436612606048584,
+            "se_pp": 0.49114708044653654,
+            "wins": 6,
+            "n": 10
+          },
+          "cascade_minus_glnn": {
+            "mean_pp": -0.19336819648742676,
+            "se_pp": 0.7759436805812061,
+            "wins": 3,
+            "n": 10
+          }
+        },
+        "observed_test_accuracy": {
+          "accuracy_percent": {
+            "plain": 70.13812184333801,
+            "set_ae": 69.50276255607605,
+            "set_cascade": 69.21961307525635
+          },
+          "cascade_minus_ae": {
+            "mean_pp": -0.28314948081970215,
+            "se_pp": 0.36097799967843247,
+            "wins": 4,
+            "n": 10
+          },
+          "cascade_minus_glnn": {
+            "mean_pp": -0.918508768081665,
+            "se_pp": 0.5579315574732353,
+            "wins": 3,
+            "n": 10
+          }
+        }
+      }
+    },
+    "pubmed": {
+      "seed_results": [
+        {
+          "seed": 0,
+          "anchor_sets": 338,
+          "anchor_sets_sha256": "e264d10565538a401f5a71186d9b9f94973914db3594e4a9631285a2f0c29b67",
+          "cloud_ids_sha256": "fdfcb90578c76e2d9d137e29b28161e04eddd70ca0945b49aeb74a69359e3aeb",
+          "observed_nodes": 15804,
+          "test_nodes": 3913,
+          "observed_test_nodes": 15654,
+          "teacher_targets_sha256": "ec1d6eeb875a106ef59bfcdc56a67293264733dea5d1943544348b7175c376a3",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7454638481140137,
+              "observed_test_accuracy": 0.7465823292732239,
+              "scale": 0.0,
+              "val_accuracy": 0.7555555701255798
+            },
+            "set_ae": {
+              "test_accuracy": 0.7705085873603821,
+              "observed_test_accuracy": 0.774817943572998,
+              "scale": 0.3,
+              "val_accuracy": 0.7777777910232544
+            },
+            "set_cascade": {
+              "test_accuracy": 0.7758752703666687,
+              "observed_test_accuracy": 0.771048903465271,
+              "scale": 1.0,
+              "val_accuracy": 0.7777777910232544
+            }
+          }
+        },
+        {
+          "seed": 1,
+          "anchor_sets": 338,
+          "anchor_sets_sha256": "7ef31d23f151f0cb1781a492fb4f1dbe3fcf29d9e56c76517f94427e12dbd62c",
+          "cloud_ids_sha256": "6dc5dff97b8fcb0bce85959855e7e1500dc108023e2cc5763f5948d69bffc874",
+          "observed_nodes": 15804,
+          "test_nodes": 3913,
+          "observed_test_nodes": 15654,
+          "teacher_targets_sha256": "85544643d717951ce314808e3cad2c70a37ac507a687dc5672b647ea29c9be57",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.76181960105896,
+              "observed_test_accuracy": 0.7656828761100769,
+              "scale": 0.0,
+              "val_accuracy": 0.8444444537162781
+            },
+            "set_ae": {
+              "test_accuracy": 0.76309734582901,
+              "observed_test_accuracy": 0.7656190395355225,
+              "scale": 0.3,
+              "val_accuracy": 0.8555555939674377
+            },
+            "set_cascade": {
+              "test_accuracy": 0.7743419408798218,
+              "observed_test_accuracy": 0.7672160267829895,
+              "scale": 1.0,
+              "val_accuracy": 0.8666666746139526
+            }
+          }
+        },
+        {
+          "seed": 2,
+          "anchor_sets": 338,
+          "anchor_sets_sha256": "ac4b54e66ab6d21d7ae82d9a8c2c545925ab344bf7c48849f4c2b6ac3f444c98",
+          "cloud_ids_sha256": "62ccee742b21c6bbc127aa3887f4501ef6cbd339a21775cbc86b89bd0308e7e2",
+          "observed_nodes": 15804,
+          "test_nodes": 3913,
+          "observed_test_nodes": 15654,
+          "teacher_targets_sha256": "0d24d3d6e09ce644e21b23bba96868d3d42cbb58082800b2507a6c29257a6f55",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7904421091079712,
+              "observed_test_accuracy": 0.793215811252594,
+              "scale": 0.0,
+              "val_accuracy": 0.8333333730697632
+            },
+            "set_ae": {
+              "test_accuracy": 0.7901865839958191,
+              "observed_test_accuracy": 0.7965376377105713,
+              "scale": 0.3,
+              "val_accuracy": 0.8444444537162781
+            },
+            "set_cascade": {
+              "test_accuracy": 0.7981088757514954,
+              "observed_test_accuracy": 0.796665370464325,
+              "scale": 0.3,
+              "val_accuracy": 0.8555555939674377
+            }
+          }
+        },
+        {
+          "seed": 3,
+          "anchor_sets": 338,
+          "anchor_sets_sha256": "7364bf53ae8a64e8274b064a1b228668c3f14a48223066844546db7f7956b746",
+          "cloud_ids_sha256": "44668eeee6ff3600501435c2cc89748ee89bddaf81a59dd06566fad2ffdfc836",
+          "observed_nodes": 15804,
+          "test_nodes": 3913,
+          "observed_test_nodes": 15654,
+          "teacher_targets_sha256": "006ee21ce500b44926e8e4a4d989dcbfb817efd7d65c310a5e6b40e316c29147",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.6813187003135681,
+              "observed_test_accuracy": 0.6964353919029236,
+              "scale": 0.0,
+              "val_accuracy": 0.7444444894790649
+            },
+            "set_ae": {
+              "test_accuracy": 0.6907743215560913,
+              "observed_test_accuracy": 0.6973297595977783,
+              "scale": 0.3,
+              "val_accuracy": 0.7555555701255798
+            },
+            "set_cascade": {
+              "test_accuracy": 0.684385359287262,
+              "observed_test_accuracy": 0.6982879638671875,
+              "scale": 1.0,
+              "val_accuracy": 0.7555555701255798
+            }
+          }
+        },
+        {
+          "seed": 4,
+          "anchor_sets": 338,
+          "anchor_sets_sha256": "65f44a2de23258a2088fd2758c97b88c627c876f5ed9ea4c6190e41d7dec1b12",
+          "cloud_ids_sha256": "4d039ff0fe7434058c61af1221056b5e827c7b5b09e8706a8ed5cbdb67aef594",
+          "observed_nodes": 15804,
+          "test_nodes": 3913,
+          "observed_test_nodes": 15654,
+          "teacher_targets_sha256": "025aa882613fee47a1662be2217b23e71a63831ee480a0866474aa3687528cf6",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7684640884399414,
+              "observed_test_accuracy": 0.7637664675712585,
+              "scale": 0.0,
+              "val_accuracy": 0.7888889312744141
+            },
+            "set_ae": {
+              "test_accuracy": 0.7648862600326538,
+              "observed_test_accuracy": 0.7677909731864929,
+              "scale": 0.3,
+              "val_accuracy": 0.7888889312744141
+            },
+            "set_cascade": {
+              "test_accuracy": 0.7659085392951965,
+              "observed_test_accuracy": 0.7663217186927795,
+              "scale": 0.3,
+              "val_accuracy": 0.800000011920929
+            }
+          }
+        },
+        {
+          "seed": 5,
+          "anchor_sets": 338,
+          "anchor_sets_sha256": "2bb5bd54bfbdd56643c3f88a7be4791031f6ce13731d0637cf8b2e234ecee8f8",
+          "cloud_ids_sha256": "063a24dafe828918d748921f43243843b5a8afeac79d49c90a865768b8224c36",
+          "observed_nodes": 15804,
+          "test_nodes": 3913,
+          "observed_test_nodes": 15654,
+          "teacher_targets_sha256": "9faaac430f5f55d64e8630a659348603b55a0949a1664bbffd15d257fc7a9051",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.752363920211792,
+              "observed_test_accuracy": 0.7479238510131836,
+              "scale": 0.0,
+              "val_accuracy": 0.7888889312744141
+            },
+            "set_ae": {
+              "test_accuracy": 0.7564528584480286,
+              "observed_test_accuracy": 0.7516289949417114,
+              "scale": 0.3,
+              "val_accuracy": 0.7888889312744141
+            },
+            "set_cascade": {
+              "test_accuracy": 0.7559417486190796,
+              "observed_test_accuracy": 0.7511179447174072,
+              "scale": 0.3,
+              "val_accuracy": 0.7888889312744141
+            }
+          }
+        },
+        {
+          "seed": 6,
+          "anchor_sets": 338,
+          "anchor_sets_sha256": "b573f80e8f28a39c0c382d31ccee7a58c5c9a74c546f2acaf27e0cd8b9571c01",
+          "cloud_ids_sha256": "bdcd9bb69ca2282dcacf6a7e729bba54d37fc9de2fe8af1f650129e4821bc30d",
+          "observed_nodes": 15804,
+          "test_nodes": 3913,
+          "observed_test_nodes": 15654,
+          "teacher_targets_sha256": "81de1b48ea0437e7c0b44e0782b0de15f531da1c6dbdf00e54103b2e653ea6ec",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7372859716415405,
+              "observed_test_accuracy": 0.740066409111023,
+              "scale": 0.0,
+              "val_accuracy": 0.7555555701255798
+            },
+            "set_ae": {
+              "test_accuracy": 0.7480193972587585,
+              "observed_test_accuracy": 0.7462629079818726,
+              "scale": 0.3,
+              "val_accuracy": 0.7777777910232544
+            },
+            "set_cascade": {
+              "test_accuracy": 0.7462305426597595,
+              "observed_test_accuracy": 0.746390700340271,
+              "scale": 1.0,
+              "val_accuracy": 0.7777777910232544
+            }
+          }
+        },
+        {
+          "seed": 7,
+          "anchor_sets": 338,
+          "anchor_sets_sha256": "30224e0b21d5a009ec86ad3f08270fa8fd95cce5dd90b7e6d10565a6089ba3e3",
+          "cloud_ids_sha256": "82ffc2b31a3c655a3d6d2b852d81ec6cc4b5d73cc171d0f549940d84f555ab3b",
+          "observed_nodes": 15804,
+          "test_nodes": 3913,
+          "observed_test_nodes": 15654,
+          "teacher_targets_sha256": "3498e5c11730ea335b58273f0a026c7171860dc56b8ab3850d198f1cd1bb5430",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7577306628227234,
+              "observed_test_accuracy": 0.7597419023513794,
+              "scale": 0.0,
+              "val_accuracy": 0.7555555701255798
+            },
+            "set_ae": {
+              "test_accuracy": 0.7579861879348755,
+              "observed_test_accuracy": 0.758272647857666,
+              "scale": 1.0,
+              "val_accuracy": 0.7777777910232544
+            },
+            "set_cascade": {
+              "test_accuracy": 0.7674418687820435,
+              "observed_test_accuracy": 0.7595502734184265,
+              "scale": 0.3,
+              "val_accuracy": 0.7777777910232544
+            }
+          }
+        },
+        {
+          "seed": 8,
+          "anchor_sets": 338,
+          "anchor_sets_sha256": "74b6a6d6bf663a85fbc9b112d4dcd6b845ccf69c830ac8c18c1d1c37b0c56300",
+          "cloud_ids_sha256": "0710ccd9cb986715b237ac8ba96493012ca7df79952d1119096bf9972ae73b93",
+          "observed_nodes": 15804,
+          "test_nodes": 3913,
+          "observed_test_nodes": 15654,
+          "teacher_targets_sha256": "5cb32f1e17563af4d152cc10d4e8f309af032c04a24fa188847b2a5a58352669",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7441860437393188,
+              "observed_test_accuracy": 0.7479238510131836,
+              "scale": 0.0,
+              "val_accuracy": 0.7777777910232544
+            },
+            "set_ae": {
+              "test_accuracy": 0.7510861158370972,
+              "observed_test_accuracy": 0.75616455078125,
+              "scale": 0.3,
+              "val_accuracy": 0.7444444894790649
+            },
+            "set_cascade": {
+              "test_accuracy": 0.751852810382843,
+              "observed_test_accuracy": 0.7486265301704407,
+              "scale": 1.0,
+              "val_accuracy": 0.7666667103767395
+            }
+          }
+        },
+        {
+          "seed": 9,
+          "anchor_sets": 338,
+          "anchor_sets_sha256": "a8dd61ad1e88671f119205b2824c698e0e94f2b8d47b738d8d6b00245fd42aa2",
+          "cloud_ids_sha256": "6d650e12db067170e97f99e67150586095bc8d505f58deec8eb922b3df7c41c3",
+          "observed_nodes": 15804,
+          "test_nodes": 3913,
+          "observed_test_nodes": 15654,
+          "teacher_targets_sha256": "834c98017961ecd4d934682e2b1c9e3f6e7150e59e8e78a780068f2836b75068",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7602862119674683,
+              "observed_test_accuracy": 0.7691324949264526,
+              "scale": 0.0,
+              "val_accuracy": 0.8222222328186035
+            },
+            "set_ae": {
+              "test_accuracy": 0.7722974419593811,
+              "observed_test_accuracy": 0.7691324949264526,
+              "scale": 0.3,
+              "val_accuracy": 0.8222222328186035
+            },
+            "set_cascade": {
+              "test_accuracy": 0.7664196491241455,
+              "observed_test_accuracy": 0.7690047025680542,
+              "scale": 0.3,
+              "val_accuracy": 0.8222222328186035
+            }
+          }
+        }
+      ],
+      "summary": {
+        "test_accuracy": {
+          "accuracy_percent": {
+            "plain": 74.99361157417297,
+            "set_ae": 75.65295100212097,
+            "set_cascade": 75.86506605148315
+          },
+          "cascade_minus_ae": {
+            "mean_pp": 0.21211504936218262,
+            "se_pp": 0.1951874922175319,
+            "wins": 6,
+            "n": 10
+          },
+          "cascade_minus_glnn": {
+            "mean_pp": 0.8714544773101807,
+            "se_pp": 0.27496612348318183,
+            "wins": 9,
+            "n": 10
+          }
+        },
+        "observed_test_accuracy": {
+          "accuracy_percent": {
+            "plain": 75.30471384525299,
+            "set_ae": 75.83556950092316,
+            "set_cascade": 75.74230134487152
+          },
+          "cascade_minus_ae": {
+            "mean_pp": -0.09326815605163574,
+            "se_pp": 0.08812754546207689,
+            "wins": 5,
+            "n": 10
+          },
+          "cascade_minus_glnn": {
+            "mean_pp": 0.4375874996185303,
+            "se_pp": 0.23144173216000422,
+            "wins": 8,
+            "n": 10
+          }
+        }
+      }
+    },
+    "a-computer": {
+      "seed_results": [
+        {
+          "seed": 0,
+          "anchor_sets": 338,
+          "anchor_sets_sha256": "b0e5eab3895a4f085128756eed8a9ce57763f192639e74e4373afab65b56a57a",
+          "cloud_ids_sha256": "2c9db188ddbf0040e5db2d358b3e8f3e2b1b56d0e3b78a902ba8c8385030f284",
+          "observed_nodes": 10805,
+          "test_nodes": 2576,
+          "observed_test_nodes": 10305,
+          "teacher_targets_sha256": "7404fdcd7eec484ce1f86be2929f53b7e6bd50453b80aa266f05bd88d4f064e4",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.8132764101028442,
+              "observed_test_accuracy": 0.8292091488838196,
+              "scale": 0.0,
+              "val_accuracy": 0.8866667151451111
+            },
+            "set_ae": {
+              "test_accuracy": 0.8121117949485779,
+              "observed_test_accuracy": 0.8237748742103577,
+              "scale": 0.3,
+              "val_accuracy": 0.893333375453949
+            },
+            "set_cascade": {
+              "test_accuracy": 0.8249223828315735,
+              "observed_test_accuracy": 0.8231925964355469,
+              "scale": 0.3,
+              "val_accuracy": 0.893333375453949
+            }
+          }
+        },
+        {
+          "seed": 1,
+          "anchor_sets": 338,
+          "anchor_sets_sha256": "265f53671e64c53e63fdad7b5294b08909b3de1169d6ceb93acb079f62dedb3e",
+          "cloud_ids_sha256": "214be2aaed7a553afa81ef967c5c60a1ca8c1e5fda5d934f8e53066c3d75a1d0",
+          "observed_nodes": 10805,
+          "test_nodes": 2576,
+          "observed_test_nodes": 10305,
+          "teacher_targets_sha256": "bd2df4df974af0bde594e2c41ccada34a634eba4697edf71b31f6852452b854c",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.8027950525283813,
+              "observed_test_accuracy": 0.8351286053657532,
+              "scale": 0.0,
+              "val_accuracy": 0.9033333659172058
+            },
+            "set_ae": {
+              "test_accuracy": 0.8202639818191528,
+              "observed_test_accuracy": 0.8289179801940918,
+              "scale": 0.3,
+              "val_accuracy": 0.9166666865348816
+            },
+            "set_cascade": {
+              "test_accuracy": 0.823369562625885,
+              "observed_test_accuracy": 0.8248423337936401,
+              "scale": 0.3,
+              "val_accuracy": 0.9166666865348816
+            }
+          }
+        },
+        {
+          "seed": 2,
+          "anchor_sets": 338,
+          "anchor_sets_sha256": "7b2084722299ddeb27aaba167c61b133d88aaf4cf290018c1644dbb8ca228c67",
+          "cloud_ids_sha256": "a4f6dc327c553c57f288e2c064685d98ec7d44ba449e7356eb56b43bbe716a58",
+          "observed_nodes": 10805,
+          "test_nodes": 2576,
+          "observed_test_nodes": 10305,
+          "teacher_targets_sha256": "9f0fa22f478358fb81c7e4bb04e4453cc1beb64d9d84f1ab9ce13f2e85cda881",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.8140528202056885,
+              "observed_test_accuracy": 0.8424065709114075,
+              "scale": 0.0,
+              "val_accuracy": 0.9000000357627869
+            },
+            "set_ae": {
+              "test_accuracy": 0.83152174949646,
+              "observed_test_accuracy": 0.8330907225608826,
+              "scale": 1.0,
+              "val_accuracy": 0.9066666960716248
+            },
+            "set_cascade": {
+              "test_accuracy": 0.8392857313156128,
+              "observed_test_accuracy": 0.8336730003356934,
+              "scale": 0.3,
+              "val_accuracy": 0.9066666960716248
+            }
+          }
+        },
+        {
+          "seed": 3,
+          "anchor_sets": 338,
+          "anchor_sets_sha256": "eb463c613ac6738066bd11d5121fd4418e6dd767d401bd260bd1447bd613e4dc",
+          "cloud_ids_sha256": "0277d4921556266876226116932cc8e98e4e488b90fddd0138d865346b4bac4f",
+          "observed_nodes": 10805,
+          "test_nodes": 2576,
+          "observed_test_nodes": 10305,
+          "teacher_targets_sha256": "259d908124ecf8474fb54d7d1215fb1d18c8f9d43e687afa019b56e160f81f1a",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.8066770434379578,
+              "observed_test_accuracy": 0.8429888486862183,
+              "scale": 0.0,
+              "val_accuracy": 0.893333375453949
+            },
+            "set_ae": {
+              "test_accuracy": 0.8350155353546143,
+              "observed_test_accuracy": 0.8441533446311951,
+              "scale": 1.0,
+              "val_accuracy": 0.8966667056083679
+            },
+            "set_cascade": {
+              "test_accuracy": 0.8462733030319214,
+              "observed_test_accuracy": 0.8447355628013611,
+              "scale": 0.3,
+              "val_accuracy": 0.8966667056083679
+            }
+          }
+        },
+        {
+          "seed": 4,
+          "anchor_sets": 338,
+          "anchor_sets_sha256": "6f22cbadb61be17753d012874f1afa54ed6bd82b960fbea20eb0f9cdfa22c9af",
+          "cloud_ids_sha256": "7633bef393d4fd9fdc5f8924b7be453494259851127bd09ff1626c0e0b540e1a",
+          "observed_nodes": 10805,
+          "test_nodes": 2576,
+          "observed_test_nodes": 10305,
+          "teacher_targets_sha256": "38f686b2f1e9172241ed6da8510980e53c4405a954ca17742b6c23eb7ed7f052",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.8152173757553101,
+              "observed_test_accuracy": 0.8385249972343445,
+              "scale": 0.0,
+              "val_accuracy": 0.8866667151451111
+            },
+            "set_ae": {
+              "test_accuracy": 0.8420031070709229,
+              "observed_test_accuracy": 0.8351286053657532,
+              "scale": 0.3,
+              "val_accuracy": 0.89000004529953
+            },
+            "set_cascade": {
+              "test_accuracy": 0.8435559272766113,
+              "observed_test_accuracy": 0.8301795125007629,
+              "scale": 0.3,
+              "val_accuracy": 0.8966667056083679
+            }
+          }
+        },
+        {
+          "seed": 5,
+          "anchor_sets": 338,
+          "anchor_sets_sha256": "f0b8b5dea904450953e97aff72b7ad2ba63d8e61caaf0bb39539f4b8545dbe61",
+          "cloud_ids_sha256": "1979ec03d87de98120d3bb29ef3d12e760f85d34ecb78f79d0ef0e8e63ebb1f3",
+          "observed_nodes": 10805,
+          "test_nodes": 2576,
+          "observed_test_nodes": 10305,
+          "teacher_targets_sha256": "d561835ac38972265c2d9f42a178613579dca7e9f44d55497e3ebda90323ea2a",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.8225931525230408,
+              "observed_test_accuracy": 0.8403687477111816,
+              "scale": 0.0,
+              "val_accuracy": 0.9266666769981384
+            },
+            "set_ae": {
+              "test_accuracy": 0.8388975262641907,
+              "observed_test_accuracy": 0.8333818316459656,
+              "scale": 1.0,
+              "val_accuracy": 0.9266666769981384
+            },
+            "set_cascade": {
+              "test_accuracy": 0.8412266969680786,
+              "observed_test_accuracy": 0.834740400314331,
+              "scale": 0.3,
+              "val_accuracy": 0.9266666769981384
+            }
+          }
+        },
+        {
+          "seed": 6,
+          "anchor_sets": 338,
+          "anchor_sets_sha256": "22a0674cf024c595243196f0f360cf6cc72670356f6f94387a78eb419abe33e4",
+          "cloud_ids_sha256": "cb9a9ea37e1fb5b0e0526ffea0270ea712588f3b4327baea700ab6aeaf5bbe6d",
+          "observed_nodes": 10805,
+          "test_nodes": 2576,
+          "observed_test_nodes": 10305,
+          "teacher_targets_sha256": "7f3178ca40848a78f12fee577ddede49c4f3cd3ec1184fa0c3491470320f2cd1",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.8082298040390015,
+              "observed_test_accuracy": 0.824454128742218,
+              "scale": 0.0,
+              "val_accuracy": 0.9133333563804626
+            },
+            "set_ae": {
+              "test_accuracy": 0.8171584010124207,
+              "observed_test_accuracy": 0.8215429186820984,
+              "scale": 0.3,
+              "val_accuracy": 0.9200000166893005
+            },
+            "set_cascade": {
+              "test_accuracy": 0.8253105878829956,
+              "observed_test_accuracy": 0.8270742297172546,
+              "scale": 0.3,
+              "val_accuracy": 0.9200000166893005
+            }
+          }
+        },
+        {
+          "seed": 7,
+          "anchor_sets": 338,
+          "anchor_sets_sha256": "05b6ce8ec65deda8c47bdaff30309eb44aac767bf197dfbe3c6bb43155e683b5",
+          "cloud_ids_sha256": "f6c33a251de6c29639df8afef601a0bf4d1b3b18fd0990c73df481563a2f9ebb",
+          "observed_nodes": 10805,
+          "test_nodes": 2576,
+          "observed_test_nodes": 10305,
+          "teacher_targets_sha256": "e2f9f1828685ddf1baaf18730eb753c30b054e9d7eb50e6ad5590b97f34950d6",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7756211161613464,
+              "observed_test_accuracy": 0.8160116672515869,
+              "scale": 0.0,
+              "val_accuracy": 0.9000000357627869
+            },
+            "set_ae": {
+              "test_accuracy": 0.8055124282836914,
+              "observed_test_accuracy": 0.8213488459587097,
+              "scale": 0.3,
+              "val_accuracy": 0.9033333659172058
+            },
+            "set_cascade": {
+              "test_accuracy": 0.7895962595939636,
+              "observed_test_accuracy": 0.8079572916030884,
+              "scale": 0.3,
+              "val_accuracy": 0.8966667056083679
+            }
+          }
+        },
+        {
+          "seed": 8,
+          "anchor_sets": 338,
+          "anchor_sets_sha256": "0ba1b17d6ed4fb351f815d7268334d216c941b82ec18a80634dda96c22a804c2",
+          "cloud_ids_sha256": "b4e048a7bdb491927ff3243c43606d7bc2c94ea705c11f6a0984c6da608de6d1",
+          "observed_nodes": 10805,
+          "test_nodes": 2576,
+          "observed_test_nodes": 10305,
+          "teacher_targets_sha256": "b796653621e9a62234ca4680ea4b4c9c0811307d38cc41e9882aee8141430dec",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.7744565010070801,
+              "observed_test_accuracy": 0.8153323531150818,
+              "scale": 0.0,
+              "val_accuracy": 0.8866667151451111
+            },
+            "set_ae": {
+              "test_accuracy": 0.8035714030265808,
+              "observed_test_accuracy": 0.8219311237335205,
+              "scale": 0.3,
+              "val_accuracy": 0.89000004529953
+            },
+            "set_cascade": {
+              "test_accuracy": 0.8167701959609985,
+              "observed_test_accuracy": 0.8234837651252747,
+              "scale": 0.3,
+              "val_accuracy": 0.893333375453949
+            }
+          }
+        },
+        {
+          "seed": 9,
+          "anchor_sets": 338,
+          "anchor_sets_sha256": "410c9697908f8f173730eeeadba5030415e1322c4970d7be7d5120aceffa7bbe",
+          "cloud_ids_sha256": "fe28accbf210b2205836626c2408e8c79928c8bd7bf7a65bc011b50c64c36e10",
+          "observed_nodes": 10805,
+          "test_nodes": 2576,
+          "observed_test_nodes": 10305,
+          "teacher_targets_sha256": "54578941b480c42245526c8fc88e0c26a72c3caf557bda754e0d53943a0db8cb",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.8062888383865356,
+              "observed_test_accuracy": 0.8323144316673279,
+              "scale": 0.0,
+              "val_accuracy": 0.846666693687439
+            },
+            "set_ae": {
+              "test_accuracy": 0.7973602414131165,
+              "observed_test_accuracy": 0.8188258409500122,
+              "scale": 0.3,
+              "val_accuracy": 0.8500000238418579
+            },
+            "set_cascade": {
+              "test_accuracy": 0.8241459727287292,
+              "observed_test_accuracy": 0.8339641094207764,
+              "scale": 0.3,
+              "val_accuracy": 0.8500000238418579
+            }
+          }
+        }
+      ],
+      "summary": {
+        "test_accuracy": {
+          "accuracy_percent": {
+            "plain": 80.39208114147186,
+            "set_ae": 82.03416168689728,
+            "set_cascade": 82.7445662021637
+          },
+          "cascade_minus_ae": {
+            "mean_pp": 0.7104045152664185,
+            "se_pp": 0.34567170774820816,
+            "wins": 9,
+            "n": 10
+          },
+          "cascade_minus_glnn": {
+            "mean_pp": 2.3524850606918335,
+            "se_pp": 0.32930618677806023,
+            "wins": 10,
+            "n": 10
+          }
+        },
+        "observed_test_accuracy": {
+          "accuracy_percent": {
+            "plain": 83.16739499568939,
+            "set_ae": 82.82096087932587,
+            "set_cascade": 82.8384280204773
+          },
+          "cascade_minus_ae": {
+            "mean_pp": 0.017467141151428223,
+            "se_pp": 0.23218026803847036,
+            "wins": 6,
+            "n": 10
+          },
+          "cascade_minus_glnn": {
+            "mean_pp": -0.32896697521209717,
+            "se_pp": 0.19870232933646412,
+            "wins": 4,
+            "n": 10
+          }
+        }
+      }
+    },
+    "a-photo": {
+      "seed_results": [
+        {
+          "seed": 0,
+          "anchor_sets": 288,
+          "anchor_sets_sha256": "9a055e0ac6fa5bbc895eaf62c8b4b59dfb9d0b82125197c5b42ebebade7ae879",
+          "cloud_ids_sha256": "a0cb1aa1f507e18391b564c19e81fbe1aa57266aa991cbeaa18ec40c7191d1ae",
+          "observed_nodes": 6070,
+          "test_nodes": 1417,
+          "observed_test_nodes": 5670,
+          "teacher_targets_sha256": "52cde69afb13e1c1a4ab52c96841b06fdf97ddd464fed2b2ddbb0a88c28e952c",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.8779110908508301,
+              "observed_test_accuracy": 0.9162257313728333,
+              "scale": 0.0,
+              "val_accuracy": 0.9375000596046448
+            },
+            "set_ae": {
+              "test_accuracy": 0.9251940846443176,
+              "observed_test_accuracy": 0.9328042268753052,
+              "scale": 0.3,
+              "val_accuracy": 0.9333333969116211
+            },
+            "set_cascade": {
+              "test_accuracy": 0.9131969213485718,
+              "observed_test_accuracy": 0.9104056358337402,
+              "scale": 0.3,
+              "val_accuracy": 0.9333333969116211
+            }
+          }
+        },
+        {
+          "seed": 1,
+          "anchor_sets": 288,
+          "anchor_sets_sha256": "8354e880a3bdfe97aec9fe953cfa958a79403024719b732403670f08672fd501",
+          "cloud_ids_sha256": "a5e72a2c4aea8b5087b30510db545f45893ddade13db45415e7ba7ad0ece258f",
+          "observed_nodes": 6070,
+          "test_nodes": 1417,
+          "observed_test_nodes": 5670,
+          "teacher_targets_sha256": "6a75dc1761f58e3640920f2e0b34ae6fdc6b64686b5653f04c25f29ff2488dca",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.9160197377204895,
+              "observed_test_accuracy": 0.9366843104362488,
+              "scale": 0.0,
+              "val_accuracy": 0.9416667222976685
+            },
+            "set_ae": {
+              "test_accuracy": 0.9329569339752197,
+              "observed_test_accuracy": 0.9377425312995911,
+              "scale": 0.3,
+              "val_accuracy": 0.9500000476837158
+            },
+            "set_cascade": {
+              "test_accuracy": 0.9371912479400635,
+              "observed_test_accuracy": 0.9331569671630859,
+              "scale": 0.3,
+              "val_accuracy": 0.9458333849906921
+            }
+          }
+        },
+        {
+          "seed": 2,
+          "anchor_sets": 288,
+          "anchor_sets_sha256": "f8aecfdea68de2f4e1a2440ad17023e636620fee82729a9f2ce4258c79078a7a",
+          "cloud_ids_sha256": "242449b3f2b9180bba3aa769850ba947dd909b92132a3db3374a109e5e46b6ad",
+          "observed_nodes": 6070,
+          "test_nodes": 1417,
+          "observed_test_nodes": 5670,
+          "teacher_targets_sha256": "ce8c698d85a603059ad77411d74432dee4d79241b041b735bbf8d1224b36b829",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.8941425681114197,
+              "observed_test_accuracy": 0.9306878447532654,
+              "scale": 0.0,
+              "val_accuracy": 0.9416667222976685
+            },
+            "set_ae": {
+              "test_accuracy": 0.8941425681114197,
+              "observed_test_accuracy": 0.9082892537117004,
+              "scale": 1.0,
+              "val_accuracy": 0.9333333969116211
+            },
+            "set_cascade": {
+              "test_accuracy": 0.9082568883895874,
+              "observed_test_accuracy": 0.9186949133872986,
+              "scale": 0.3,
+              "val_accuracy": 0.9375000596046448
+            }
+          }
+        },
+        {
+          "seed": 3,
+          "anchor_sets": 288,
+          "anchor_sets_sha256": "473ea8a68f1bac207a8f8095608296cf6debaff0fc4cc85a9684a08ec95e3e48",
+          "cloud_ids_sha256": "dce07684fd86790cf109183afd89bd6a1dc5713dc19a35ae05669f7030e830b3",
+          "observed_nodes": 6070,
+          "test_nodes": 1417,
+          "observed_test_nodes": 5670,
+          "teacher_targets_sha256": "195cff7f6f32ce734606f8c6a4dfab182312fe7e98673e4b3addef31174b0d40",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.9061397314071655,
+              "observed_test_accuracy": 0.934567928314209,
+              "scale": 0.0,
+              "val_accuracy": 0.9666666984558105
+            },
+            "set_ae": {
+              "test_accuracy": 0.9364855289459229,
+              "observed_test_accuracy": 0.9338624477386475,
+              "scale": 0.3,
+              "val_accuracy": 0.9708333611488342
+            },
+            "set_cascade": {
+              "test_accuracy": 0.940014123916626,
+              "observed_test_accuracy": 0.9356260895729065,
+              "scale": 0.3,
+              "val_accuracy": 0.9625000357627869
+            }
+          }
+        },
+        {
+          "seed": 4,
+          "anchor_sets": 288,
+          "anchor_sets_sha256": "aabd97cce2f9dd37f09a854f8653fc1cf19e91f0092d88bc2a3d922046458461",
+          "cloud_ids_sha256": "65827441f7c84610f23970b8e7bc0b8ac3a050cc8b07ee18558f2af969290ad3",
+          "observed_nodes": 6070,
+          "test_nodes": 1417,
+          "observed_test_nodes": 5670,
+          "teacher_targets_sha256": "3ae5e5dc33db8fce4724700e1dd5ff6ad592570012c073ec84d3fe4a1a1f2f78",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.9075511693954468,
+              "observed_test_accuracy": 0.9232804179191589,
+              "scale": 0.0,
+              "val_accuracy": 0.9458333849906921
+            },
+            "set_ae": {
+              "test_accuracy": 0.934368371963501,
+              "observed_test_accuracy": 0.9310405850410461,
+              "scale": 0.3,
+              "val_accuracy": 0.9458333849906921
+            },
+            "set_cascade": {
+              "test_accuracy": 0.9456598162651062,
+              "observed_test_accuracy": 0.9296296238899231,
+              "scale": 0.3,
+              "val_accuracy": 0.9541667103767395
+            }
+          }
+        },
+        {
+          "seed": 5,
+          "anchor_sets": 288,
+          "anchor_sets_sha256": "69432951b40bd585a39f30c146fcdb1befcce805f499fe119be974f05991b481",
+          "cloud_ids_sha256": "42ec12580bba2ea581e61a76b0baa0347e9dd5d76f4f70b32056e976a90ef613",
+          "observed_nodes": 6070,
+          "test_nodes": 1417,
+          "observed_test_nodes": 5670,
+          "teacher_targets_sha256": "ddef5cc6aad343c8457468b012d8d32915c73142662ddbb01cae7e0c4ea836b9",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.8997882604598999,
+              "observed_test_accuracy": 0.9183421730995178,
+              "scale": 0.0,
+              "val_accuracy": 0.9291667342185974
+            },
+            "set_ae": {
+              "test_accuracy": 0.9026111364364624,
+              "observed_test_accuracy": 0.9051146507263184,
+              "scale": 0.3,
+              "val_accuracy": 0.9291667342185974
+            },
+            "set_cascade": {
+              "test_accuracy": 0.9146082997322083,
+              "observed_test_accuracy": 0.9156966209411621,
+              "scale": 0.3,
+              "val_accuracy": 0.9291667342185974
+            }
+          }
+        },
+        {
+          "seed": 6,
+          "anchor_sets": 288,
+          "anchor_sets_sha256": "f984d382b73dcf46b7272e7390e7b6f880a365ec760b42d5821f5d4722c310f2",
+          "cloud_ids_sha256": "23edc4840976879c50f606d5c2b3406a53d1ea66dbe9057165f1396eb58d0a18",
+          "observed_nodes": 6070,
+          "test_nodes": 1417,
+          "observed_test_nodes": 5670,
+          "teacher_targets_sha256": "e41c783a01373b6006bc522933adf0fd9bfc97ffd26f560a14ea2feed04c726f",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.9075511693954468,
+              "observed_test_accuracy": 0.9280423521995544,
+              "scale": 0.0,
+              "val_accuracy": 0.9541667103767395
+            },
+            "set_ae": {
+              "test_accuracy": 0.9378969669342041,
+              "observed_test_accuracy": 0.9227513074874878,
+              "scale": 0.3,
+              "val_accuracy": 0.9541667103767395
+            },
+            "set_cascade": {
+              "test_accuracy": 0.9378969669342041,
+              "observed_test_accuracy": 0.9176366925239563,
+              "scale": 0.3,
+              "val_accuracy": 0.9541667103767395
+            }
+          }
+        },
+        {
+          "seed": 7,
+          "anchor_sets": 288,
+          "anchor_sets_sha256": "68061a2ec674c55a4db1c604c9649bc12b8e74431d57f1e0129fd4680be02dea",
+          "cloud_ids_sha256": "df99edf10f97b27af7b2ec20f49798f99b0749876f86b862cd919aabe884145b",
+          "observed_nodes": 6070,
+          "test_nodes": 1417,
+          "observed_test_nodes": 5670,
+          "teacher_targets_sha256": "b3fffb7bbc31daee0af0a57f30117a258e9354df98f21068240c6b2f9058d62c",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.9139026403427124,
+              "observed_test_accuracy": 0.9292768836021423,
+              "scale": 0.0,
+              "val_accuracy": 0.9250000715255737
+            },
+            "set_ae": {
+              "test_accuracy": 0.9258998036384583,
+              "observed_test_accuracy": 0.9301587343215942,
+              "scale": 0.3,
+              "val_accuracy": 0.9166666865348816
+            },
+            "set_cascade": {
+              "test_accuracy": 0.9308397769927979,
+              "observed_test_accuracy": 0.9276896119117737,
+              "scale": 0.3,
+              "val_accuracy": 0.9041666984558105
+            }
+          }
+        },
+        {
+          "seed": 8,
+          "anchor_sets": 288,
+          "anchor_sets_sha256": "cda6e8e890aaa97f0410a4186f93a9319513d52b799ca59084715ac32014c562",
+          "cloud_ids_sha256": "8740202e393004ff1e4e9b84e8614595117d82f313d87622b4f5bee892225393",
+          "observed_nodes": 6070,
+          "test_nodes": 1417,
+          "observed_test_nodes": 5670,
+          "teacher_targets_sha256": "1bda66c7471075da09e6cd71702a35b9360d24dda934276ef1a10960c491161a",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.9075511693954468,
+              "observed_test_accuracy": 0.9188712239265442,
+              "scale": 0.0,
+              "val_accuracy": 0.9416667222976685
+            },
+            "set_ae": {
+              "test_accuracy": 0.9230769276618958,
+              "observed_test_accuracy": 0.9190475940704346,
+              "scale": 0.3,
+              "val_accuracy": 0.9416667222976685
+            },
+            "set_cascade": {
+              "test_accuracy": 0.9287226796150208,
+              "observed_test_accuracy": 0.916578471660614,
+              "scale": 0.3,
+              "val_accuracy": 0.9375000596046448
+            }
+          }
+        },
+        {
+          "seed": 9,
+          "anchor_sets": 288,
+          "anchor_sets_sha256": "5fc5907206f284beef68a3f67e0116c3298f957d12e7b9cae92c9f9642cc4c2c",
+          "cloud_ids_sha256": "fc879661a0b94d3a9bb890d6cf875fcd85517be2f0268ebab186e2e896cc3139",
+          "observed_nodes": 6070,
+          "test_nodes": 1417,
+          "observed_test_nodes": 5670,
+          "teacher_targets_sha256": "560fe7adbdd0b7e3e064aa189df624cc44e555b512c18477294860c0833d1e03",
+          "arms": {
+            "plain": {
+              "test_accuracy": 0.9068454504013062,
+              "observed_test_accuracy": 0.9377425312995911,
+              "scale": 0.0,
+              "val_accuracy": 0.9250000715255737
+            },
+            "set_ae": {
+              "test_accuracy": 0.9294283986091614,
+              "observed_test_accuracy": 0.9366843104362488,
+              "scale": 0.3,
+              "val_accuracy": 0.9250000715255737
+            },
+            "set_cascade": {
+              "test_accuracy": 0.9378969669342041,
+              "observed_test_accuracy": 0.936331570148468,
+              "scale": 0.3,
+              "val_accuracy": 0.9166666865348816
+            }
+          }
+        }
+      ],
+      "summary": {
+        "test_accuracy": {
+          "accuracy_percent": {
+            "plain": 90.37402987480164,
+            "set_ae": 92.42060720920563,
+            "set_cascade": 92.9428368806839
+          },
+          "cascade_minus_ae": {
+            "mean_pp": 0.5222296714782715,
+            "se_pp": 0.23575544636152293,
+            "wins": 8,
+            "n": 10
+          },
+          "cascade_minus_glnn": {
+            "mean_pp": 2.568807005882263,
+            "se_pp": 0.2854446493590142,
+            "wins": 10,
+            "n": 10
+          }
+        },
+        "observed_test_accuracy": {
+          "accuracy_percent": {
+            "plain": 92.73721396923065,
+            "set_ae": 92.57495641708374,
+            "set_cascade": 92.41446197032928
+          },
+          "cascade_minus_ae": {
+            "mean_pp": -0.16049444675445557,
+            "se_pp": 0.29074611783882914,
+            "wins": 3,
+            "n": 10
+          },
+          "cascade_minus_glnn": {
+            "mean_pp": -0.3227519989013672,
+            "se_pp": 0.16748233391493939,
+            "wins": 2,
+            "n": 10
+          }
+        }
+      }
+    }
+  }
+}

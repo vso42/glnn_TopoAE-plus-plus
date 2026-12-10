@@ -1,6 +1,3 @@
-"""Released GLNN models with a training-only topology term on the student."""
-
-import hashlib
 from pathlib import Path
 import random
 import time
@@ -41,14 +38,6 @@ def set_seed(seed):
 
 def state_on_cpu(model):
     return {name: tensor.detach().cpu().clone() for name, tensor in model.state_dict().items()}
-
-
-def fingerprint_tensors(tensors):
-    digest = hashlib.sha256()
-    for name, tensor in tensors.items():
-        digest.update(name.encode())
-        digest.update(tensor.detach().cpu().contiguous().numpy().tobytes())
-    return digest.hexdigest()
 
 
 def sync(device):
@@ -117,7 +106,6 @@ def student_log_probs(model, features):
 
 
 def soft_updates(model, optimizer, features, targets, distill_ids, *, arm, coefficient, schedule, step):
-    """Shuffle 512-node KD batches as in GLNN, then add the matched topology cloud."""
     num_batches = max(1, len(distill_ids) // BATCH_SIZE)
     order = torch.randperm(len(distill_ids))[:num_batches * BATCH_SIZE].view(num_batches, -1)
     for local in order:
@@ -126,7 +114,7 @@ def soft_updates(model, optimizer, features, targets, distill_ids, *, arm, coeff
         loss = F.kl_div(out, targets[ids], reduction="batchmean", log_target=True)
         if schedule is not None:
             nodes, target = schedule.batch(step)
-            # Stop at the affine layer to preserve the distillation dropout sequence.
+            # Stop before dropout to preserve its random sequence.
             index = torch.as_tensor(nodes, dtype=torch.long, device=features.device)
             hidden = model.encoder.layers[0](features[index])
             loss = loss + coefficient * topology_loss(hidden, target, arm)
@@ -146,7 +134,6 @@ def fit_student(features, labels, train, val, distill_ids, teacher_targets, conf
     labels = labels.to(device)
     targets = teacher_targets.to(device).detach()
     model = make_model(config, features.shape[1], targets.shape[1], device)
-    initialization = fingerprint_tensors(model.state_dict())
     optimizer = torch.optim.Adam(model.parameters(), lr=config["learning_rate"], weight_decay=config["weight_decay"])
     set_seed(seed)
     best_accuracy, best_epoch, step = -1.0, 0, 0
@@ -156,7 +143,7 @@ def fit_student(features, labels, train, val, distill_ids, teacher_targets, conf
         model.train()
         hard_ids = train[torch.randperm(len(train))]
         hard_out = model(None, features[hard_ids]).log_softmax(dim=1)
-        # Released GLNN executes this Adam step even with --lamb=0.
+        # GLNN takes this Adam step even with --lamb=0.
         zero_weight_nll = 0.0 * F.nll_loss(hard_out, labels[hard_ids])
         optimizer.zero_grad()
         zero_weight_nll.backward()
@@ -175,5 +162,5 @@ def fit_student(features, labels, train, val, distill_ids, teacher_targets, conf
         raise FloatingPointError("Nonfinite student weights")
     sync(device)
     return ({"val_accuracy": best_accuracy, "best_epoch": best_epoch, "epochs": epoch, "soft_updates": step,
-             "initialization_sha256": initialization, "seconds": time.perf_counter() - start,
+             "seconds": time.perf_counter() - start,
              "parameters": sum(p.numel() for p in model.parameters())}, {"model": best_model})
